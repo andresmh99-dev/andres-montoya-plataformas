@@ -81,10 +81,9 @@
     if (holoWaBtn) {
       holoWaBtn.addEventListener('click', () => {
         const sel = document.getElementById('holoSelectPlatform');
-        const activePlan = document.querySelector('#holoPlanGrid .holo-plan-card.active');
         trackCommercialEvent('quote_whatsapp_submit', 'Lead', {
           platform_id: sel ? sel.value : 'unknown',
-          plan_mode: activePlan ? activePlan.getAttribute('data-plan') : 'renta'
+          plan_mode: 'mensual'
         });
       });
     }
@@ -94,10 +93,9 @@
     if (holoPdfBtn) {
       holoPdfBtn.addEventListener('click', () => {
         const sel = document.getElementById('holoSelectPlatform');
-        const activePlan = document.querySelector('#holoPlanGrid .holo-plan-card.active');
         trackCommercialEvent('quote_pdf_download', 'InitiateCheckout', {
           platform_id: sel ? sel.value : 'unknown',
-          plan_mode: activePlan ? activePlan.getAttribute('data-plan') : 'renta'
+          plan_mode: 'mensual'
         });
       });
     }

@@ -31,7 +31,7 @@
 > 2. **Consultorio Digital en tu Celular (`psicoterapiaconductual.net`):** Agenda en línea, expediente clínico rápido y recordatorios por WhatsApp.
 > 3. **Renta de Consultorios / Cabinas por Hora (`agendafenix.app`):** Ideal si rentas espacios a otros especialistas por hora o paquete.
 >
-> 💡 **Inversión:** Desde **$1,190/mes + IVA Todo Incluido** (servidor, dominio y soporte; plazo mínimo 12 meses) o en **Pago Único Llave en Mano**.
+> 💡 **Inversión:** Desde **$1,190/mes + IVA Todo Incluido** (servidor, dominio y soporte; plazo mínimo 12 meses), más un costo inicial único según el sistema.
 > ¿Te gustaría que agendemos una llamada de 10 minutos para mostrarte cómo se vería con tu marca?
 
 #### `/restaurantes` (Para Pizzerías, Cafeterías, Restaurantes, Clubes)
@@ -56,9 +56,9 @@
 > Para arrancar es muy sencillo y 100% seguro para tu negocio:
 >
 > ✅ **1. Acuerdo por escrito:** Te envío tu propuesta formal en PDF con alcance, fecha de entrega (2 a 4 semanas) y costos fijos.
-> ✅ **2. Modalidad a tu medida:**
-> • **⭐ Plan Mensual Todo Incluido:** Entras con una activación baja y tu mensualidad cubre servidor, base de datos, dominio `.com`, respaldos y soporte con ajustes de hasta 2 horas al mes; horas adicionales a $500 + IVA (plazo mínimo de 12 meses).
-> • **Pago Único (Llave en Mano):** 50% de anticipo y 50% hasta que te entrego el sistema funcionando con tu marca (incluye 1er año de dominio `.com` y 3 meses gratis de servidor y soporte; después, póliza opcional según el sistema).
+> ✅ **2. Plan Mensual Todo Incluido:**
+> • **Costo inicial:** lo pagas al arrancar y cubre adaptar el sistema a tu negocio y a tu marca.
+> • **Mensualidad:** empieza hasta que ves tu sistema funcionando y cubre servidor, base de datos, dominio `.com`, respaldos y soporte con ajustes de hasta 2 horas al mes; horas adicionales a $500 + IVA (plazo mínimo de 12 meses).
 >
 > _Todos los precios son en MXN + IVA, con factura. Tus datos, tu dominio y tu marca siempre son tuyos; la cuenta de WhatsApp Business queda a tu nombre._
 >

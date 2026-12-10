@@ -24,10 +24,8 @@ const PLATFORMS = [
     category: 'negocios',
     sectorLabel: 'Salones de Belleza, Spas, Barberías y Clínicas',
     statusLabel: 'Funcionando hoy · Querétaro y Morelia',
-    basePrice: 23500,
     setupFee: 8900,
     monthlyFee: 2190,
-    polizaFee: 890,
     codeReadyPct: 85,
     timeEstimate: '2 a 3 semanas',
     tagline:
@@ -71,10 +69,8 @@ const PLATFORMS = [
     category: 'empresas',
     sectorLabel: 'Empresas de Transporte, Logística y Distribución',
     statusLabel: 'Funcionando hoy · Morelia y Laredo TX',
-    basePrice: 40000,
     setupFee: 15000,
     monthlyFee: 3600,
-    polizaFee: 1490,
     codeReadyPct: 82,
     timeEstimate: '3 a 5 semanas',
     tagline:
@@ -118,10 +114,8 @@ const PLATFORMS = [
     category: 'negocios',
     sectorLabel: 'Centros Médicos, Torres de Consultorios y Coworking',
     statusLabel: 'Funcionando hoy · Morelia Las Américas',
-    basePrice: 23500,
     setupFee: 8900,
     monthlyFee: 2190,
-    polizaFee: 890,
     codeReadyPct: 88,
     timeEstimate: '2 a 3 semanas',
     tagline:
@@ -165,10 +159,8 @@ const PLATFORMS = [
     category: 'negocios',
     sectorLabel: 'Restaurantes, Pizzerías, Cafeterías y Bares',
     statusLabel: 'Funcionando hoy · Morelia y Querétaro',
-    basePrice: 12000,
     setupFee: 4000,
     monthlyFee: 790,
-    polizaFee: 490,
     codeReadyPct: 92,
     timeEstimate: '5 a 10 días',
     tagline:
@@ -210,10 +202,8 @@ const PLATFORMS = [
     category: 'personas',
     sectorLabel: 'Psicólogos, Médicos, Nutriólogos, Dentistas y Terapeutas',
     statusLabel: 'Funcionando hoy · Especialistas de Salud',
-    basePrice: 15000,
     setupFee: 5200,
     monthlyFee: 1190,
-    polizaFee: 590,
     codeReadyPct: 90,
     timeEstimate: '1 a 2 semanas',
     tagline:
@@ -257,10 +247,8 @@ const PLATFORMS = [
     category: 'negocios',
     sectorLabel: 'Clubes de Tenis, Pádel, Golf, Fútbol, Gimnasios y Ligas',
     statusLabel: 'Funcionando hoy · +160 Jugadores Activos',
-    basePrice: 23500,
     setupFee: 8900,
     monthlyFee: 2190,
-    polizaFee: 890,
     codeReadyPct: 84,
     timeEstimate: '2 a 3 semanas',
     tagline:
@@ -303,10 +291,8 @@ const PLATFORMS = [
     category: 'empresas',
     sectorLabel: 'Comercializadoras, Logística y Empresas que Cotizan Servicios',
     statusLabel: 'Funcionando hoy · Cotizaciones 24/7',
-    basePrice: 40000,
     setupFee: 15000,
     monthlyFee: 3600,
-    polizaFee: 1490,
     codeReadyPct: 80,
     timeEstimate: '3 a 4 semanas',
     tagline:
@@ -350,10 +336,8 @@ const PLATFORMS = [
     category: 'personas',
     sectorLabel: 'Familias con Hijos, Colegios y Asociaciones de Padres',
     statusLabel: 'En desarrollo · Demo disponible',
-    basePrice: 15000,
     setupFee: 5200,
     monthlyFee: 1190,
-    polizaFee: 590,
     codeReadyPct: 82,
     timeEstimate: '1 a 2 semanas',
     tagline:
@@ -395,10 +379,8 @@ const PLATFORMS = [
     category: 'empresas',
     sectorLabel: 'Empresas de Servicios, Constructoras, Consultoras y Negocios',
     statusLabel: 'Funcionando hoy · incube-it.com',
-    basePrice: 12000,
     setupFee: 4000,
     monthlyFee: 790,
-    polizaFee: 490,
     codeReadyPct: 95,
     timeEstimate: '5 a 10 días',
     tagline:
@@ -440,7 +422,7 @@ const state = {
   selectedAudienceKey: 'negocio',
   selectedAudienceMultiplier: 1,
   selectedAudienceLabel: 'Negocio / Clínica / Restaurante / Club',
-  paymentMode: 'onetime',
+  paymentMode: 'monthly',
   selectedBasePlatformId: 'nailroomspa',
   activeModalPlatformId: null
 };
@@ -458,20 +440,16 @@ function getCalculatedQuote() {
   const modulesOneTimeTotal = checkedModules.reduce((acc, m) => acc + m.cost, 0);
   const modulesMonthlyTotal = checkedModules.reduce((acc, m) => acc + m.monthly, 0);
 
-  const baseOneTimeRaw = basePlatform.basePrice + modulesOneTimeTotal;
   const baseSetupRaw = basePlatform.setupFee + modulesOneTimeTotal * 0.35;
   const baseMonthlyRaw = basePlatform.monthlyFee + modulesMonthlyTotal;
 
-  let oneTimeTotal;
   let setupTotal;
   let monthlyTotal;
 
   if (state.selectedAudienceMultiplier === 1) {
-    oneTimeTotal = Math.round(baseOneTimeRaw);
     setupTotal = Math.round(baseSetupRaw);
     monthlyTotal = Math.round(baseMonthlyRaw);
   } else {
-    oneTimeTotal = Math.round((baseOneTimeRaw * state.selectedAudienceMultiplier) / 100) * 100;
     setupTotal = Math.round((baseSetupRaw * state.selectedAudienceMultiplier) / 100) * 100;
     monthlyTotal = Math.round((baseMonthlyRaw * state.selectedAudienceMultiplier) / 50) * 50;
   }
@@ -479,7 +457,6 @@ function getCalculatedQuote() {
   return {
     basePlatform,
     checkedModules,
-    oneTimeTotal,
     setupTotal,
     monthlyTotal
   };
@@ -494,7 +471,7 @@ function generateProposalPdf() {
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
 
-  const { basePlatform, checkedModules, oneTimeTotal, setupTotal, monthlyTotal } = getCalculatedQuote();
+  const { basePlatform, checkedModules, setupTotal, monthlyTotal } = getCalculatedQuote();
   const clientName =
     document.getElementById('holoClientName')?.value.trim() ||
     document.getElementById('clientName')?.value.trim() ||
@@ -586,40 +563,36 @@ function generateProposalPdf() {
   doc.setTextColor(6, 182, 212);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10.5);
-  doc.text('MODALIDADES DE INVERSIÓN (PRECIOS EN MXN + IVA):', 22, y + 8.5);
+  doc.text('INVERSIÓN · PLAN MENSUAL TODO INCLUIDO (PRECIOS EN MXN + IVA):', 22, y + 8.5);
 
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(11.8);
-  doc.text(`1) Pago Único (Licencia Llave en Mano): $${oneTimeTotal.toLocaleString('es-MX')} MXN + IVA`, 22, y + 17);
+  doc.text(`Costo inicial: $${setupTotal.toLocaleString('es-MX')} MXN + IVA (una sola vez)`, 22, y + 17);
 
   doc.setTextColor(52, 211, 153);
-  doc.setFontSize(11);
-  doc.text(
-    `2) Plan Mensual (Recomendado): $${setupTotal.toLocaleString('es-MX')} activación + $${monthlyTotal.toLocaleString('es-MX')} MXN/mes + IVA`,
-    22,
-    y + 25
-  );
+  doc.setFontSize(11.8);
+  doc.text(`Mensualidad: $${monthlyTotal.toLocaleString('es-MX')} MXN/mes + IVA`, 22, y + 25);
 
   doc.setTextColor(148, 163, 184);
   doc.setFontSize(8.2);
   doc.setFont('helvetica', 'normal');
   doc.text(
-    '• Pago Único: 50% anticipo y 50% contra entrega. Incluye 1er año dominio .com y 3 meses de servidor y soporte técnico.',
+    '• El costo inicial cubre la adaptación a tu marca, configuración y puesta en marcha. Se paga al arrancar el proyecto.',
     22,
     y + 32.5
   );
   doc.text(
-    `  (A partir del 4° mes: póliza opcional de hospedaje/soporte de $${basePlatform.polizaFee.toLocaleString('es-MX')}/mes + IVA o nube/WhatsApp propios del cliente).`,
+    '• La primera mensualidad se cobra cuando tu sistema ya está funcionando. Plazo mínimo de 12 meses.',
     22,
     y + 38
   );
   doc.text(
-    '• Plan Mensual: plazo mínimo de 12 meses. Incluye servidor, base de datos, respaldos, dominio .com y soporte',
+    '• La mensualidad incluye servidor, base de datos, respaldos, dominio .com y soporte directo con ajustes',
     22,
     y + 44.5
   );
   doc.text(
-    '  directo con ajustes y mejoras de hasta 2 horas al mes (horas adicionales: $500/hora + IVA).',
+    '  y mejoras de hasta 2 horas al mes (horas adicionales: $500/hora + IVA).',
     22,
     y + 50
   );
