@@ -101,7 +101,8 @@ const esc = (v) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 const fmt = (n) => Number(n).toLocaleString('es-MX');
-const waLink = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+// Cada botón agrega "[Desde: ...]" al mensaje para saber qué parte del sitio trajo el contacto.
+const waLink = (text, src) => `https://wa.me/${WA}?text=${encodeURIComponent(src ? `${text}\n\n[Desde: ${src}]` : text)}`;
 const shortName = (p, names) => names[p.id] || p.name.split('·')[0].trim();
 
 const WA_ICON =
@@ -232,7 +233,7 @@ function page(g, list, all, idx) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="site.css?v=7" />
+  <link rel="stylesheet" href="site.css?v=8" />
   <script src="analytics.js?v=1" defer></script>
 </head>
 <body>
@@ -251,7 +252,7 @@ function page(g, list, all, idx) {
         <a href="./#como-trabajamos" class="b2b-nav-link">Cómo trabajo</a>
         <a href="./#cotizador-holo" class="b2b-nav-link">Cotizar</a>
       </nav>
-      <a href="${esc(waLink(g.wa))}" target="_blank" rel="noopener" class="btn btn-primary nav-cta">
+      <a href="${esc(waLink(g.wa, `página ${g.label.toLowerCase()} · menú`))}" target="_blank" rel="noopener" class="btn btn-primary nav-cta">
         ${WA_ICON} <span>Agendar demo</span>
       </a>
     </div>
@@ -266,7 +267,7 @@ function page(g, list, all, idx) {
         <h1 class="hero-h1">${esc(g.h1)}</h1>
         <p class="hero-lede">${esc(g.lede)}</p>
         <div class="hero-cta-group">
-          <a href="${esc(waLink(g.wa))}" target="_blank" rel="noopener" class="btn btn-primary">Agenda una demo gratis de 15 min</a>
+          <a href="${esc(waLink(g.wa, `página ${g.label.toLowerCase()} · portada`))}" target="_blank" rel="noopener" class="btn btn-primary">Agenda una demo gratis de 15 min</a>
           <a href="#sistemas" class="btn btn-secondary">Ver los ${list.length} sistemas</a>
         </div>
         <span class="giro-pains-label">Problemas que resuelve:</span>
@@ -340,10 +341,10 @@ function page(g, list, all, idx) {
         <h2 class="section-h2">¿Lo vemos funcionando con tu negocio?</h2>
         <p>En 15 minutos te muestro el sistema en vivo, te digo cuál te conviene y cuánto costaría con tu marca. Gratis y sin compromiso.</p>
         <div class="hero-cta-group">
-          <a href="${esc(waLink(g.wa))}" target="_blank" rel="noopener" class="btn btn-primary">Agenda una demo gratis de 15 min</a>
+          <a href="${esc(waLink(g.wa, `página ${g.label.toLowerCase()} · cierre`))}" target="_blank" rel="noopener" class="btn btn-primary">Agenda una demo gratis de 15 min</a>
           <a href="./#cotizador-holo" class="btn btn-secondary">Cotizar en PDF</a>
         </div>
-        <p class="giro-others">También: ${others.map((o) => `<a href="${o.file}">${esc(o.label)}</a>`).join(' · ')} · <a href="./">Todos los sistemas</a></p>
+        <p class="giro-others">También: ${others.map((o) => `<a href="${o.file}">${esc(o.label)}</a>`).join(' · ')} · <a href="./">Todos los sistemas</a> · <a href="./#cual-me-conviene">¿Cuál me conviene? 3 preguntas</a></p>
       </div>
     </section>
   </main>
@@ -355,7 +356,7 @@ function page(g, list, all, idx) {
         <span class="footer-meta">Morelia, Michoacán · Atención remota en todo México · Precios en MXN + IVA, con factura</span>
       </div>
       <div class="b2b-footer-links">
-        <a href="https://wa.me/${WA}" target="_blank" rel="noopener" style="color:var(--color-ink-emerald);font-weight:700;">WhatsApp +52 443 143 3732</a>
+        <a href="${esc(waLink('Hola Andrés, vi AM Kortex y quiero información.', `página ${g.label.toLowerCase()} · pie de página`))}" target="_blank" rel="noopener" style="color:var(--color-ink-emerald);font-weight:700;">WhatsApp +52 443 143 3732</a>
         <a href="mailto:${EMAIL}?subject=${encodeURIComponent('Contacto desde AM Kortex · ' + g.label)}">${EMAIL}</a>
         <a href="aviso-de-privacidad.html">Aviso de Privacidad</a>
       </div>
@@ -365,7 +366,7 @@ function page(g, list, all, idx) {
     </div>
   </footer>
 
-  <a href="${esc(waLink(g.wa))}" target="_blank" rel="noopener" class="wa-dock" aria-label="Contactar por WhatsApp">
+  <a href="${esc(waLink(g.wa, `página ${g.label.toLowerCase()} · botón flotante`))}" target="_blank" rel="noopener" class="wa-dock" aria-label="Contactar por WhatsApp">
     ${WA_ICON}
     <span>WhatsApp 443 143 3732</span>
   </a>
