@@ -277,7 +277,7 @@
 
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);font-size:12px;color:#cbd5e1;">
               <span>👈 Arrastra el círculo blanco hacia los lados</span>
-              <a href="https://wa.me/524431433732?text=Hola%20Andr%C3%A9s%2C%20me%20gustar%C3%ADa%20tener%20un%20sistema%20para%20mi%20negocio." target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;">
+              <a href="https://wa.me/524431433732?text=Hola%20Andr%C3%A9s%2C%20me%20gustar%C3%ADa%20tener%20un%20sistema%20para%20mi%20negocio.%0A%0A%5BDesde%3A%20antes%20y%20despu%C3%A9s%5D" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;">
                 Quiero mejorar mi negocio →
               </a>
             </div>
@@ -467,7 +467,7 @@
     domLink.href = p.livePreviewUrl || p.liveUrl || p.repoUrl;
 
     const waText = encodeURIComponent(
-      `Hola Andrés, vi la pantalla de "${p.name}" (${p.displayDomain}) y me gustaría cotizar un sistema parecido para mí.`
+      `Hola Andrés, vi la pantalla de "${p.name}" (${p.displayDomain}) y me gustaría cotizar un sistema parecido para mí.\n\n[Desde: visor de ${p.displayDomain}]`
     );
     document.getElementById('vfxLbWaBtn').href = `https://wa.me/524431433732?text=${waText}`;
 
