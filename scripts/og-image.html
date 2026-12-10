@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<!-- Plantilla de assets/og-image.jpg (1200x630). Para regenerarla: sirve la raíz del repo
+     (python3 -m http.server 8767) y toma captura de http://localhost:8767/scripts/og-image.html -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    background: radial-gradient(1200px 630px at 85% 10%, #0f2a2a 0%, #080d16 55%) #080d16;
+    color: #eef2f6;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+  .left { position: absolute; left: 64px; top: 56px; width: 560px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .sq {
+    width: 52px; height: 52px; border-radius: 12px; background: #121d2e;
+    border: 2px solid rgba(16,185,129,.55); color: #34d399;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px;
+  }
+  .bname { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.1; }
+  .brole { font-size: 15px; color: #b8c4d4; }
+  .chip {
+    display: inline-block; margin-top: 30px; padding: 8px 16px; border-radius: 999px;
+    border: 1.5px solid rgba(16,185,129,.55); background: rgba(16,185,129,.12);
+    color: #6ee7b7; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 15px;
+  }
+  h1 {
+    margin-top: 22px; font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+    font-size: 58px; line-height: 1.04; letter-spacing: -0.02em;
+  }
+  h1 em { font-style: normal; color: #34d399; }
+  .sub { margin-top: 18px; font-size: 20px; color: #b8c4d4; line-height: 1.4; }
+  .price { margin-top: 22px; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: #34d399; }
+  .price span { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; font-weight: 600; color: #7f8fa4; }
+  .cta {
+    position: absolute; left: 64px; bottom: 48px; display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 24px; border-radius: 999px; background: #10b981; color: #03150d;
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px;
+  }
+  .shots { position: absolute; right: 48px; top: 48px; width: 500px; height: 534px; }
+  .shot {
+    position: absolute; border-radius: 14px; overflow: hidden; background: #0d1522;
+    border: 2px solid rgba(148,163,184,.28); box-shadow: 0 24px 50px -12px rgba(0,0,0,.7);
+  }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .shot .cap {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px;
+    background: rgba(6,10,17,.9); border-top: 1px solid rgba(148,163,184,.2);
+    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px;
+    display: flex; justify-content: space-between;
+  }
+  .shot .cap span { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 12px; color: #34d399; }
+  .s2 img, .s3 img { object-position: left top; }
+  .s1 { left: 0; top: 0; width: 500px; height: 300px; border-color: rgba(16,185,129,.6); z-index: 3; }
+  .s2 { left: 0; top: 318px; width: 242px; height: 216px; z-index: 2; }
+  .s3 { left: 258px; top: 318px; width: 242px; height: 216px; z-index: 2; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <div class="brand">
+      <div class="sq">AM</div>
+      <div><div class="bname">AM Kortex</div><div class="brole">por Andrés Montoya Hernández · Morelia</div></div>
+    </div>
+    <div class="chip">YA LO USAN NAIL ROOM, FÉNIX, BRITANIA E INLOG</div>
+    <h1>Que ningún cliente se <em>te escape.</em></h1>
+    <p class="sub">Citas, pedidos y cotizaciones que se atienden solos, con tu marca. Listo en 2 a 4 semanas.</p>
+    <p class="price">Desde $790/mes <span>+ IVA · más costo inicial</span></p>
+  </div>
+  <div class="cta">Agenda una demo gratis de 15 min</div>
+
+  <div class="shots">
+    <div class="shot s1"><img src="../assets/screenshots/control-ops.webp" alt="" /><div class="cap">InLog · Logística <span>ops.in-log.net</span></div></div>
+    <div class="shot s2"><img src="../assets/screenshots/nailroomspa.webp" alt="" /><div class="cap">Nail Room · Citas</div></div>
+    <div class="shot s3"><img src="../assets/screenshots/agenda-fenix.webp" alt="" /><div class="cap">Fénix · Consultorios</div></div>
+  </div>
+</body>
+</html>

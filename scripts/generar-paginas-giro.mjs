@@ -222,11 +222,11 @@ function page(g, list, all, idx) {
   <meta property="og:url" content="${url}" />
   <meta property="og:title" content="${esc(g.title)}" />
   <meta property="og:description" content="${esc(g.description)}" />
-  <meta property="og:image" content="${SITE}assets/og-image.jpg?v=2" />
+  <meta property="og:image" content="${SITE}assets/og-image.jpg?v=3" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="${SITE}assets/og-image.jpg?v=2" />
+  <meta name="twitter:image" content="${SITE}assets/og-image.jpg?v=3" />
   <script type="application/ld+json">${JSON.stringify(ld)}</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1522'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2310b981' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23edf3f8' font-family='sans-serif' font-weight='800' font-size='25'%3EAM%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
