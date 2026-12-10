@@ -66,7 +66,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
 
 
-  <link rel="stylesheet" href="site.css?v=9" />
+  <link rel="stylesheet" href="site.css?v=10" />
 </head>
 <body data-executive-mode="true">
   <!-- HEADER ARQUITECTÓNICO -->
@@ -176,6 +176,47 @@
           <span class="proof-num">Morelia → Laredo</span>
           <span class="proof-desc">InLog da seguimiento a cada embarque con rastreo en vivo</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO: ASÍ LO VIVE TU CLIENTE EN WHATSAPP (animación en wa-demo.js) -->
+  <section class="wa-demo-band" id="asi-lo-vive-tu-cliente">
+    <div class="container wa-demo-layout">
+      <div class="wa-demo-head">
+        <h2 class="section-h2">Así lo vive tu cliente en WhatsApp</h2>
+        <p class="section-desc">Son las 11:48 de la noche y ya cerraste. Mira lo que pasa cuando alguien te escribe para pedir una cita.</p>
+      </div>
+      <div class="wa-demo-copy">
+        <ol class="wa-demo-steps" id="waDemoSteps">
+          <li data-step="1"><strong>Contesta a cualquier hora</strong><span>Aunque sea de noche y aunque te manden nota de voz.</span></li>
+          <li data-step="2"><strong>Ofrece solo horarios libres</strong><span>Nada de "déjame checo y te aviso" ni citas encimadas.</span></li>
+          <li data-step="3"><strong>Cobra el anticipo y agenda solo</strong><span>La cita cae en tu agenda sin que tú escribas nada.</span></li>
+          <li data-step="4"><strong>Recuerda la cita un día antes</strong><span>Tu cliente confirma o cambia la hora con un toque.</span></li>
+        </ol>
+        <div class="wa-demo-ctas">
+          <button type="button" class="btn btn-secondary" onclick="window.openVfxLightbox && window.openVfxLightbox('nailroomspa', 'live')">Ver el sistema de Nail Room en vivo</button>
+          <a href="https://wa.me/524431433732?text=Hola%20Andr%C3%A9s%2C%20vi%20la%20demo%20de%20WhatsApp%20y%20quiero%20algo%20as%C3%AD%20para%20mi%20negocio.%0A%0A%5BDesde%3A%20demo%20de%20WhatsApp%5D" target="_blank" rel="noopener" class="btn btn-primary">Quiero esto en mi negocio</a>
+        </div>
+      </div>
+
+      <div class="wa-demo-stage">
+        <div class="wa-phone" role="img" aria-label="Ejemplo de conversación: una clienta pide cita por nota de voz a las 11:48 p.m., el asistente le ofrece horarios libres, aparta la cita con anticipo y al día siguiente le manda un recordatorio que ella confirma.">
+          <div class="wa-phone-head">
+            <span class="wa-avatar" aria-hidden="true">TN</span>
+            <span class="wa-head-text"><strong>Tu negocio</strong><small id="waDemoStatus">en línea</small></span>
+          </div>
+          <div class="wa-chat" id="waDemoChat" aria-hidden="true"></div>
+          <div class="wa-phone-foot" aria-hidden="true"><span>Mensaje</span></div>
+        </div>
+        <div class="wa-owner-toast" id="waDemoToast" aria-hidden="true">
+          <span class="wa-toast-kicker">En tu agenda, al mismo tiempo</span>
+          <strong>Nueva cita · Mié 12:30</strong>
+          <span>Mariana · Uñas en gel · con Karla</span>
+          <span class="wa-toast-ok">Anticipo de $100 pagado</span>
+        </div>
+        <button type="button" class="wa-demo-replay" id="waDemoReplay" hidden>Ver otra vez</button>
+        <p class="wa-demo-note">Ejemplo basado en el asistente de Nail Room. El tuyo lleva tu nombre, tus servicios y tus horarios.</p>
       </div>
     </div>
   </section>
@@ -323,12 +364,17 @@
 
       <div class="roi-split">
         <div class="roi-controls-panel">
+          <fieldset class="roi-tier-field">
+            <legend>¿Qué tipo de sistema necesitas?</legend>
+            <div class="roi-tier-options" id="roiTierOptions"></div>
+          </fieldset>
+
           <div class="slider-field">
             <div class="slider-head">
               <span>Citas, pedidos o servicios por semana</span>
               <span class="slider-figure" id="roiClientsVal">45 / sem</span>
             </div>
-            <input type="range" min="10" max="250" step="5" value="45" class="range-input" id="roiClientsRange" />
+            <input type="range" min="10" max="250" step="5" value="45" class="range-input" id="roiClientsRange" aria-label="Citas, pedidos o servicios por semana" />
           </div>
 
           <div class="slider-field">
@@ -336,31 +382,60 @@
               <span>Lo que gasta en promedio cada cliente</span>
               <span class="slider-figure" id="roiTicketVal">$450 MXN</span>
             </div>
-            <input type="range" min="150" max="5000" step="50" value="450" class="range-input" id="roiTicketRange" />
+            <input type="range" min="150" max="5000" step="50" value="450" class="range-input" id="roiTicketRange" aria-label="Lo que gasta en promedio cada cliente" />
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-head">
+              <span>De cada 100, ¿cuántos se te van por no contestar a tiempo?</span>
+              <span class="slider-figure" id="roiLostVal">10 de 100</span>
+            </div>
+            <input type="range" min="2" max="30" step="1" value="10" class="range-input" id="roiLostRange" aria-label="De cada 100 clientes, cuántos se van por no contestar a tiempo" />
           </div>
         </div>
 
-        <div class="roi-kpi-grid">
-          <div class="roi-kpi-cell spotlight-panel reveal-item">
-            <div class="roi-kpi-num" id="roiHoursSaved">36 hrs</div>
-            <div class="roi-kpi-label">Horas libres al mes (est.)</div>
-            <div class="roi-kpi-sub">Menos captura y confirmaciones</div>
+        <div class="roi-results">
+          <div class="roi-kpi-grid">
+            <div class="roi-kpi-cell spotlight-panel reveal-item">
+              <div class="roi-kpi-num" id="roiHoursSaved">36 hrs</div>
+              <div class="roi-kpi-label">Horas libres al mes (est.)</div>
+              <div class="roi-kpi-sub">Menos captura y confirmaciones</div>
+            </div>
+            <div class="roi-kpi-cell spotlight-panel reveal-item reveal-d1">
+              <div class="roi-kpi-num" id="roiExtraClients">+10</div>
+              <div class="roi-kpi-label">Clientes recuperados al mes (est.)</div>
+              <div class="roi-kpi-sub">La mitad de los que hoy se te van</div>
+            </div>
+            <div class="roi-kpi-cell spotlight-panel reveal-item reveal-d2">
+              <div class="roi-kpi-num" style="color:var(--color-ink-amber);" id="roiExtraMoney">+$4,500</div>
+              <div class="roi-kpi-label">Ingreso recuperado al mes (est.)</div>
+              <div class="roi-kpi-sub">Clientes recuperados × tu ticket</div>
+            </div>
           </div>
-          <div class="roi-kpi-cell spotlight-panel reveal-item reveal-d1">
-            <div class="roi-kpi-num" id="roiExtraClients">+10</div>
-            <div class="roi-kpi-label">Citas o ventas recuperadas (est.)</div>
-            <div class="roi-kpi-sub">Respuestas 24/7 y anticipos</div>
-          </div>
-          <div class="roi-kpi-cell spotlight-panel reveal-item reveal-d2">
-            <div class="roi-kpi-num" style="color:var(--color-ink-amber);" id="roiExtraMoney">+$4,500</div>
-            <div class="roi-kpi-label">Ingreso mensual recuperado (est.)</div>
-            <div class="roi-kpi-sub">Citas o ventas recuperadas × tu ticket</div>
+
+          <div class="roi-verdict spotlight-panel" id="roiVerdict" aria-live="polite">
+            <div class="roi-bars" aria-hidden="true">
+              <div class="roi-bar-row">
+                <span class="roi-bar-label">Lo que recuperas</span>
+                <span class="roi-bar-track"><span class="roi-bar-fill is-gain" id="roiBarGain"></span></span>
+                <span class="roi-bar-value" id="roiBarGainVal">$0</span>
+              </div>
+              <div class="roi-bar-row">
+                <span class="roi-bar-label">Mensualidad con IVA</span>
+                <span class="roi-bar-track"><span class="roi-bar-fill is-cost" id="roiBarCost"></span></span>
+                <span class="roi-bar-value" id="roiBarCostVal">$0</span>
+              </div>
+            </div>
+            <p class="roi-verdict-main" id="roiVerdictMain"></p>
+            <p class="roi-verdict-sub" id="roiVerdictSub"></p>
+            <a class="btn btn-primary roi-wa-btn" id="roiWaBtn" href="https://wa.me/524431433732" target="_blank" rel="noopener">Platicar estos números por WhatsApp</a>
           </div>
         </div>
       </div>
       <p class="roi-assumptions">
         Estimación ilustrativa, no garantía. Supone unos 10 minutos ahorrados de captura y confirmación por cita o pedido,
-        y recuperar alrededor del 5% de las citas o ventas que hoy se pierden por no contestar a tiempo. Tu resultado depende de tu operación.
+        y que el sistema recupera la mitad de los clientes que hoy se te van por no contestar a tiempo. Es ingreso, no utilidad:
+        la comparación usa la mensualidad con IVA. Tu resultado depende de tu operación.
       </p>
 
       <div class="table-container reveal-item">
@@ -644,6 +719,7 @@
   <script src="app.js?v=12"></script>
   <script src="visual-fx.js?v=9"></script>
   <script src="quiz.js?v=1" defer></script>
+  <script src="wa-demo.js?v=1" defer></script>
   <script>
     (function () {
       document.documentElement.classList.add('js');
@@ -771,24 +847,88 @@
       function initImpactCalculator() {
         const cRange = document.getElementById('roiClientsRange');
         const tRange = document.getElementById('roiTicketRange');
-        if (!cRange || !tRange) return;
+        const lRange = document.getElementById('roiLostRange');
+        const tierBox = document.getElementById('roiTierOptions');
+        if (!cRange || !tRange || !lRange || !tierBox) return;
+        const IVA = 1.16;
+        const fmt = (n) => Math.round(n).toLocaleString('es-MX');
+
+        // Los escalones salen de los mismos precios que la sección de precios (app.js).
+        const groups = new Map();
+        (window.PLATFORMS || []).forEach((p) => {
+          if (!groups.has(p.monthlyFee)) groups.set(p.monthlyFee, p);
+        });
+        const tiers = [...groups.values()]
+          .sort((a, b) => a.monthlyFee - b.monthlyFee)
+          .map((p, i) => ({ name: (TIER_INFO[i] || { name: `Escalón ${i + 1}` }).name, monthly: p.monthlyFee, setup: p.setupFee }));
+        if (!tiers.length) return;
+        let tierIdx = Math.min(2, tiers.length - 1);
+
+        tierBox.innerHTML = tiers.map((tr, i) => `
+          <label class="roi-tier-opt">
+            <input type="radio" name="roiTier" value="${i}" ${i === tierIdx ? 'checked' : ''} />
+            <span><strong>${tr.name}</strong><small>$${fmt(tr.monthly)}/mes + IVA</small></span>
+          </label>`).join('');
+        tierBox.addEventListener('change', (e) => {
+          if (e.target && e.target.name === 'roiTier') { tierIdx = Number(e.target.value); updateImpact(); }
+        });
+
+        let lastMsg = '';
         function updateImpact() {
           const clientsPerWeek = Number(cRange.value);
           const avgTicket = Number(tRange.value);
+          const lostPer100 = Number(lRange.value);
+          const tier = tiers[tierIdx];
           document.getElementById('roiClientsVal').textContent = `${clientsPerWeek} / sem`;
           document.getElementById('roiTicketVal').textContent = `$${avgTicket.toLocaleString('es-MX')} MXN`;
-          // Supuestos conservadores (ver nota bajo los indicadores):
-          // ~4.3 semanas por mes, ~10 min ahorrados por cita y ~5% de citas o ventas recuperadas.
+          document.getElementById('roiLostVal').textContent = `${lostPer100} de 100`;
+          // Supuestos (ver nota bajo la calculadora): ~4.3 semanas por mes, ~10 min ahorrados
+          // por cita y el sistema recupera la mitad de los clientes que hoy se van.
           const perMonth = clientsPerWeek * 4.3;
           const hoursSaved = Math.round((perMonth * 10) / 60);
-          const extraClients = Math.max(1, Math.round(perMonth * 0.05));
+          const extraClients = Math.max(1, Math.round(perMonth * (lostPer100 / 100) * 0.5));
           const extraMoney = extraClients * avgTicket;
+          const monthlyIva = tier.monthly * IVA;
+          const setupIva = tier.setup * IVA;
+          const net = extraMoney - monthlyIva;
+          const breakEven = Math.max(1, Math.ceil(monthlyIva / avgTicket));
           animateNumber(document.getElementById('roiHoursSaved'), hoursSaved, (v) => `${v} hrs`);
           animateNumber(document.getElementById('roiExtraClients'), extraClients, (v) => `+${v}`);
           animateNumber(document.getElementById('roiExtraMoney'), extraMoney, (v) => `+$${v.toLocaleString('es-MX')}`);
+
+          const max = Math.max(extraMoney, monthlyIva);
+          document.getElementById('roiBarGain').style.width = `${Math.max(3, (extraMoney / max) * 100)}%`;
+          document.getElementById('roiBarCost').style.width = `${Math.max(3, (monthlyIva / max) * 100)}%`;
+          document.getElementById('roiBarGainVal').textContent = `$${fmt(extraMoney)}`;
+          document.getElementById('roiBarCostVal').textContent = `$${fmt(monthlyIva)}`;
+
+          const verdict = document.getElementById('roiVerdict');
+          const main = document.getElementById('roiVerdictMain');
+          const sub = document.getElementById('roiVerdictSub');
+          verdict.classList.toggle('is-negative', net <= 0);
+          if (net > 0) {
+            const months = Math.max(1, Math.ceil(setupIva / net));
+            main.innerHTML = `Se paga solo con <strong>${breakEven} ${breakEven === 1 ? 'cliente' : 'clientes'} al mes</strong> y te quedan unos <strong>$${fmt(net)} al mes</strong> después de pagarlo.`;
+            sub.textContent = `El costo inicial ($${fmt(setupIva)} con IVA) lo recuperarías en ${months === 1 ? 'el primer mes' : `unos ${months} meses`}. Además ganas ${hoursSaved} horas al mes.`;
+          } else {
+            main.innerHTML = `Con estos números, los clientes recuperados <strong>todavía no cubren la mensualidad</strong>: necesitarías ${breakEven} al mes.`;
+            sub.textContent = `Puede convenirte por las ${hoursSaved} horas al mes que ahorras, pero prefiero que lo platiquemos antes de que contrates.`;
+          }
+
+          lastMsg = `Hola Andrés, usé la calculadora de AM Kortex:\n` +
+            `• Sistema: ${tier.name} ($${fmt(tier.monthly)}/mes + IVA)\n` +
+            `• ${clientsPerWeek} citas o pedidos por semana, ticket de $${fmt(avgTicket)}\n` +
+            `• Se me van ${lostPer100} de cada 100 por no contestar a tiempo\n` +
+            `• Estimación: recupero ~$${fmt(extraMoney)} al mes\n` +
+            `¿Lo platicamos?\n\n[Desde: calculadora]`;
+          document.getElementById('roiWaBtn').href = `https://wa.me/524431433732?text=${encodeURIComponent(lastMsg)}`;
         }
-        cRange.addEventListener('input', updateImpact);
-        tRange.addEventListener('input', updateImpact);
+        document.getElementById('roiWaBtn').addEventListener('click', () => {
+          if (window.trackCommercialEvent) {
+            window.trackCommercialEvent('roi_whatsapp_click', 'Lead', { tier: tiers[tierIdx].name });
+          }
+        });
+        [cRange, tRange, lRange].forEach((r) => r.addEventListener('input', updateImpact));
         updateImpact();
       }
 
