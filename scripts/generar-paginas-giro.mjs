@@ -130,13 +130,13 @@ function systemCard(p) {
             <p class="giro-ideal"><strong>Ideal para:</strong> ${esc(p.idealFor)}</p>
             <div class="sys-price-bar">
               <div>
-                <span class="price-inline-sub">Plan Mensual</span>
+                <span class="price-inline-sub">Mensualidad</span>
                 <strong class="price-inline-val" style="color:var(--color-ink-emerald);">$${fmt(p.monthlyFee)}/mes</strong>
-                <span class="price-inline-sub">+ $${fmt(p.setupFee)} activación · + IVA</span>
+                <span class="price-inline-sub">+ IVA · todo incluido</span>
               </div>
               <div>
-                <span class="price-inline-sub">Pago Único</span>
-                <strong class="price-inline-val">$${fmt(p.basePrice)} MXN</strong>
+                <span class="price-inline-sub">Costo inicial</span>
+                <strong class="price-inline-val">$${fmt(p.setupFee)}</strong>
                 <span class="price-inline-sub">+ IVA · entrega en ${esc(p.timeEstimate)}</span>
               </div>
             </div>
@@ -149,10 +149,10 @@ function systemCard(p) {
 }
 
 function tierCards(list, allPlatforms, TIER_INFO, names) {
-  const prices = [...new Set(allPlatforms.map((p) => p.basePrice))].sort((a, b) => a - b);
+  const prices = [...new Set(allPlatforms.map((p) => p.monthlyFee))].sort((a, b) => a - b);
   const byTier = new Map();
   list.forEach((p) => {
-    const i = prices.indexOf(p.basePrice);
+    const i = prices.indexOf(p.monthlyFee);
     if (!byTier.has(i)) byTier.set(i, []);
     byTier.get(i).push(p);
   });
@@ -170,11 +170,11 @@ function tierCards(list, allPlatforms, TIER_INFO, names) {
             </div>
             <div class="tier-price">
               <span class="tier-price-main">$${fmt(p0.monthlyFee)}<small> /mes</small></span>
-              <span class="tier-price-sub">+ $${fmt(p0.setupFee)} de activación</span>
+              <span class="tier-price-sub">+ IVA</span>
             </div>
             <div class="tier-alt">
-              o <strong>$${fmt(p0.basePrice)}</strong> en Pago Único
-              <span>Póliza opcional desde el 4° mes: $${fmt(p0.polizaFee)}/mes</span>
+              Costo inicial: <strong>$${fmt(p0.setupFee)}</strong> + IVA
+              <span>La mensualidad empieza cuando ya funciona</span>
             </div>
             <ul class="tier-systems" aria-label="Sistemas de este escalón en este giro">
               ${ps.map((p) => `<li><a href="#${esc(p.id)}" class="tier-system-link">${esc(shortName(p, names))}</a></li>`).join('\n              ')}
@@ -291,11 +291,11 @@ function page(g, list, all, idx) {
       <div class="container">
         <div class="section-header-split">
           <h2 class="section-h2">¿Cuánto cuesta?</h2>
-          <p class="section-desc">Precio cerrado por escalón. Eliges Plan Mensual o Pago Único, sin sorpresas.</p>
+          <p class="section-desc">Precio cerrado por escalón: un costo inicial y una mensualidad fija, sin sorpresas.</p>
         </div>
         <div class="tier-grid is-compact">${tierCards(list, all, TIER_INFO, TIER_SHORT_NAMES)}
         </div>
-        <p class="pricing-note">Precios en MXN + IVA, con factura. Plan Mensual con plazo mínimo de 12 meses y soporte de hasta 2 h/mes (horas adicionales a $500 + IVA). Pago Único: 50% al iniciar y 50% al entregar.</p>
+        <p class="pricing-note">Precios en MXN + IVA, con factura. Costo inicial al arrancar; la mensualidad empieza cuando el sistema ya funciona. Plazo mínimo de 12 meses y soporte de hasta 2 h/mes (horas adicionales a $500 + IVA).</p>
         <p class="giro-others"><a href="./#precios">Ver los 4 escalones →</a></p>
       </div>
     </section>
