@@ -240,16 +240,33 @@
   window.addEventListener('resize', resize);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
 
-  // ---------- pausa cuando no se ve
+  // ---------- pausa real cuando no se ve o se cambia de pestaña
   let visible = true;
-  if ('IntersectionObserver' in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(hero);
+  let rafId = null;
+
+  function syncLoop() {
+    if (visible && !document.hidden) {
+      if (rafId === null) rafId = requestAnimationFrame(frame);
+    } else if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((e) => {
+      visible = e[0].isIntersecting;
+      syncLoop();
+    }).observe(hero);
+  }
+  document.addEventListener('visibilitychange', syncLoop);
 
   const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
   morphTo(0);
   resize();
 
   function frame() {
-    requestAnimationFrame(frame);
+    rafId = null;
     if (!visible || document.hidden) return;
     const t = clock.getElapsedTime();
 
@@ -285,6 +302,7 @@
     if (!reduced) figure.position.y = Math.sin(t * 0.8) * 0.06;
 
     renderer.render(scene, camera);
+    rafId = requestAnimationFrame(frame);
   }
-  frame();
+  syncLoop();
 })();

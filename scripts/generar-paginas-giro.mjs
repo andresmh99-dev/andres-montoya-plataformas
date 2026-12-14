@@ -189,6 +189,7 @@ function tierCards(list, allPlatforms, TIER_INFO, names) {
 function page(g, list, all, idx) {
   const { TIER_INFO, TIER_SHORT_NAMES } = idx;
   // Cloudflare sirve las páginas sin ".html": esa es la dirección oficial para Google
+  const cleanHref = (file) => '/' + file.replace(/\.html$/, '');
   const url = SITE + g.file.replace(/\.html$/, '');
   const others = GIROS.filter((o) => o.file !== g.file);
   const pains = [...new Set(list.map((p) => p.problemSolved).filter(Boolean))];
@@ -344,7 +345,7 @@ function page(g, list, all, idx) {
           <a href="${esc(waLink(g.wa, `página ${g.label.toLowerCase()} · cierre`))}" target="_blank" rel="noopener" class="btn btn-primary">Agenda una demo gratis de 15 min</a>
           <a href="./#cotizador-holo" class="btn btn-secondary">Cotizar en PDF</a>
         </div>
-        <p class="giro-others">También: ${others.map((o) => `<a href="${o.file}">${esc(o.label)}</a>`).join(' · ')} · <a href="./">Todos los sistemas</a> · <a href="./#cual-me-conviene">¿Cuál me conviene? 3 preguntas</a></p>
+        <p class="giro-others">También: ${others.map((o) => `<a href="${cleanHref(o.file)}">${esc(o.label)}</a>`).join(' · ')} · <a href="./">Todos los sistemas</a> · <a href="./#cual-me-conviene">¿Cuál me conviene? 3 preguntas</a></p>
       </div>
     </section>
   </main>
@@ -358,10 +359,10 @@ function page(g, list, all, idx) {
       <div class="b2b-footer-links">
         <a href="${esc(waLink('Hola Andrés, vi AM Kortex y quiero información.', `página ${g.label.toLowerCase()} · pie de página`))}" target="_blank" rel="noopener" style="color:var(--color-ink-emerald);font-weight:700;">WhatsApp +52 443 143 3732</a>
         <a href="mailto:${EMAIL}?subject=${encodeURIComponent('Contacto desde AM Kortex · ' + g.label)}">${EMAIL}</a>
-        <a href="aviso-de-privacidad.html">Aviso de Privacidad</a>
+        <a href="/aviso-de-privacidad">Aviso de Privacidad</a>
       </div>
       <nav class="footer-giros" aria-label="Soluciones por giro">
-        ${GIROS.map((o) => `<a href="${o.file}"${o.file === g.file ? ' aria-current="page"' : ''}>${esc(o.label)}</a>`).join('\n        ')}
+        ${GIROS.map((o) => `<a href="${cleanHref(o.file)}"${o.file === g.file ? ' aria-current="page"' : ''}>${esc(o.label)}</a>`).join('\n        ')}
       </nav>
     </div>
   </footer>
