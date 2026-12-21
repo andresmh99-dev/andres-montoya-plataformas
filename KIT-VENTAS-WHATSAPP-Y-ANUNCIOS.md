@@ -40,7 +40,7 @@
 > 🍕 **Menú Interactivo + Pedidos Directos a WhatsApp:** Tus clientes eligen sucursal, ven fotos de tus platillos, arman su carrito y el pedido llega ordenado a tu WhatsApp.
 > 🎾 **Torneos, Rankings y Reserva de Canchas (`escalerabritania.com`):** Los jugadores suben su marcador desde el celular y la tabla general se actualiza sola sin usar Excel.
 >
-> 👉 Puedes probar ambos en vivo aquí: https://amkortex.com/#galeria-3d
+> 👉 Puedes probar ambos en vivo aquí: https://amkortex.com/#sistemas-reales
 > ¿Cuántas sucursales o canchas manejan actualmente?
 
 #### `/empresas` (Para Transporte, Logística, Distribuidoras y Servicios B2B)
