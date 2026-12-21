@@ -1,5 +1,5 @@
 /* ==========================================================================
-   "¿Cuál sistema me conviene?" — cuestionario de 3 preguntas (index.html, #cual-me-conviene)
+   "¿Cuál sistema me conviene?" — cuestionario de 3 preguntas (cual-me-conviene.html)
    Suma puntos a cada sistema de app.js según las respuestas y recomienda el de más puntos.
    Para ajustar las recomendaciones, cambia los puntos en QUIZ_STEPS.
    ========================================================================== */
@@ -14,7 +14,7 @@
         { id: 'salud', label: 'Consultorio: psicología, medicina, nutrición…', pts: { 'psicoterapia-conductual': 5, 'agenda-fenix': 2 } },
         { id: 'espacios', label: 'Rento consultorios, cabinas o espacios', pts: { 'agenda-fenix': 6 } },
         { id: 'restaurante', label: 'Restaurante, cafetería o venta de comida', pts: { 'lievitum-pizzalab': 6 } },
-        { id: 'club', label: 'Club deportivo, academia o escuela', pts: { 'escalera-britania': 5, 'family-os': 2 } },
+        { id: 'club', label: 'Club deportivo, academia o liga', pts: { 'escalera-britania': 5 } },
         { id: 'logistica', label: 'Transporte, logística o distribución', pts: { 'control-ops': 5, 'inlog-quoter': 3 } },
         { id: 'servicios', label: 'Empresa de servicios que cotiza', pts: { 'incubeit-landing': 4, 'inlog-quoter': 4 } }
       ]
@@ -22,7 +22,7 @@
     {
       q: '¿Cuántas personas atienden a tus clientes?',
       options: [
-        { id: 'solo', label: 'Solo yo', pts: { 'psicoterapia-conductual': 2, 'lievitum-pizzalab': 1, 'incubeit-landing': 1, 'family-os': 1 } },
+        { id: 'solo', label: 'Solo yo', pts: { 'psicoterapia-conductual': 2, 'lievitum-pizzalab': 1, 'incubeit-landing': 1 } },
         { id: 'equipo', label: 'De 2 a 5 personas', pts: { nailroomspa: 2, 'agenda-fenix': 1, 'escalera-britania': 1, 'inlog-quoter': 1 } },
         { id: 'grande', label: 'Más de 5 o varias sucursales', pts: { 'control-ops': 2, nailroomspa: 1, 'agenda-fenix': 1, 'escalera-britania': 1 } }
       ]
@@ -33,8 +33,8 @@
         { id: 'whatsapp', label: 'Contestar WhatsApp y agendar citas', pts: { nailroomspa: 3, 'psicoterapia-conductual': 2, 'agenda-fenix': 2 } },
         { id: 'pedidos', label: 'Tomar pedidos o pagar comisión a apps', pts: { 'lievitum-pizzalab': 3, nailroomspa: 1 } },
         { id: 'cotizar', label: 'Hacer cotizaciones a mano', pts: { 'inlog-quoter': 3, 'incubeit-landing': 3 } },
-        { id: 'excel', label: 'Llevar el control en Excel o libreta', pts: { 'control-ops': 3, 'agenda-fenix': 2, 'escalera-britania': 2, 'family-os': 1 } },
-        { id: 'seguimiento', label: 'Dar seguimiento a clientes, alumnos o embarques', pts: { 'control-ops': 2, 'escalera-britania': 2, 'family-os': 2, 'psicoterapia-conductual': 1 } }
+        { id: 'excel', label: 'Llevar el control en Excel o libreta', pts: { 'control-ops': 3, 'agenda-fenix': 2, 'escalera-britania': 2 } },
+        { id: 'seguimiento', label: 'Dar seguimiento a clientes, socios o embarques', pts: { 'control-ops': 2, 'escalera-britania': 2, 'psicoterapia-conductual': 1 } }
       ]
     }
   ];
@@ -143,7 +143,7 @@
             <a class="btn btn-primary" id="quizWaBtn" target="_blank" rel="noopener"
                href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}">Platicarlo por WhatsApp</a>
             <button type="button" class="btn btn-secondary" id="quizLiveBtn">Verlo funcionando</button>
-            <button type="button" class="btn btn-secondary" id="quizQuoteBtn">Cotizarlo en PDF</button>
+            <a class="btn btn-secondary" id="quizQuoteBtn" href="/?sistema=${p.id}#cotizador-holo">Cotizarlo en PDF</a>
           </div>
         </div>
         ${alt ? `<p class="quiz-alt">También te puede servir: <button type="button" class="quiz-link" id="quizAltBtn">${alt.name}</button></p>` : ''}
@@ -153,7 +153,6 @@
 
       root.querySelector('#quizWaBtn').addEventListener('click', () => track('quiz_whatsapp', { system: p.id }));
       root.querySelector('#quizLiveBtn').addEventListener('click', () => window.openVfxLightbox && window.openVfxLightbox(p.id, 'live'));
-      root.querySelector('#quizQuoteBtn').addEventListener('click', () => window.selectHoloQuote && window.selectHoloQuote(p.id));
       const altBtn = root.querySelector('#quizAltBtn');
       if (altBtn) altBtn.addEventListener('click', () => window.openVfxLightbox && window.openVfxLightbox(alt.id, 'live'));
       root.querySelector('#quizRestart').addEventListener('click', () => {

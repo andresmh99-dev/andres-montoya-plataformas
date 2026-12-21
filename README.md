@@ -20,11 +20,9 @@ Página personal y catálogo comercial interactivo diseñado para presentar y ve
 - **`escalera-britania2` (Escalera Britania · SaaS Deportivo Web + App Móvil)** — Demo: <https://escalera-britania2.vercel.app>
   - Plataforma Web (Next.js) + App Móvil (Expo React Native) probada con 167 jugadores reales y 29 grupos. Standings en vivo con puntuación ponderada por semana, generación automática de grupos round-robin, confirmación cruzada de resultados, ascensos/descensos automáticos y reservas de cancha.
 
-### 3. Para Profesionales Independientes y Familias
+### 3. Para Profesionales Independientes
 - **`PsicoterapiaConductual` (Consultorio Digital PWA)** — Demo: <https://psicoterapia-conductual.vercel.app>
   - PWA móvil instalable en iOS y Android para psicólogos, médicos y terapeutas. Autoagendado público (`/agendar`), turnos partidos, expedientes clínicos con plantillas rápidas (TCC, SOAP, Entrevista), envío de recomendaciones por WhatsApp en 1 toque y cumplimiento **NOM-004-SSA3-2012** con respaldos `.json` en 1 clic.
-- **`agenda-familiar` (Family OS · Agenda Escolar y Familiar con IA)** — Demo: <https://agenda-familiar-umber.vercel.app>
-  - PWA móvil que transforma circulares escolares, PDFs, fotos y mensajes de WhatsApp en eventos, materiales por llevar y pagos pendientes confirmables y compartidos entre mamá, papá y cuidadores.
 
 ---
 
@@ -32,11 +30,13 @@ Página personal y catálogo comercial interactivo diseñado para presentar y ve
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | Portada: vitrina, catálogo, precios por escalón, calculadora, cotizador y PDF |
-| `app.js` | Datos de los 9 sistemas (precios, textos, enlaces) y generador del PDF de propuesta |
+| `index.html` | Portada: sistemas reales, demo de WhatsApp, precios con cotizador en PDF, cómo trabajo y preguntas |
+| `app.js` | Datos de los 8 sistemas (precios, textos, enlaces, nombres de cada precio) y generador del PDF de propuesta |
 | `visual-fx.js` | Capturas de pantalla, textos cortos y visor en vivo de cada sistema |
 | `site.css` | Estilos compartidos por todas las páginas |
 | `sistemas-*.html` | Páginas por giro (citas y agendas, comercios y clubes, empresas y logística) |
+| `cual-me-conviene.html` | Cuestionario (`quiz.js`) y calculadora (`calculadora.js`). La genera el mismo script |
+| `wa-demo.js` | Conversación animada de WhatsApp de la portada |
 | `404.html` | Página que GitHub Pages muestra cuando un enlace no existe |
 | `analytics.js` | Medición (GA4 y Meta Pixel): poner los IDs para activarla |
 
@@ -53,4 +53,4 @@ Página personal y catálogo comercial interactivo diseñado para presentar y ve
 
 La publicación en Cloudflare se configura en `wrangler.jsonc` (Worker `andres-montoya-plataformas`, página de error `404.html`). Los archivos listados en `.assetsignore` (README, kit de ventas, scripts) no se publican.
 
-Las páginas `sistemas-*.html` se generan con ese script: no las edites a mano.
+Las páginas `sistemas-*.html` y `cual-me-conviene.html` se generan con ese script: no las edites a mano.

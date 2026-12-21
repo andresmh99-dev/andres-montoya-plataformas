@@ -2,7 +2,8 @@
 /*
  * Genera las páginas por giro (HTML estático, bueno para Google) a partir de los
  * mismos datos del catálogo: PLATFORMS en app.js, capturas de visual-fx.js y la
- * agrupación GROUP_MAP / TIER_INFO de index.html.
+ * agrupación GROUP_MAP / TIER_INFO de app.js. También genera cual-me-conviene.html
+ * (cuestionario y calculadora).
  *
  * Uso (desde la raíz del repo):  node scripts/generar-paginas-giro.mjs
  * Vuelve a correrlo cada vez que cambien precios, textos o sistemas del catálogo.
@@ -34,24 +35,14 @@ function loadPlatforms() {
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8') + '\n;window.PLATFORMS = PLATFORMS;', ctx);
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'visual-fx.js'), 'utf8'), ctx);
   listeners.forEach((fn) => fn());
-  return ctx.window.PLATFORMS;
+  return ctx.window;
 }
 
 function loadFromIndex() {
   const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  const grab = (name) => {
-    const m = html.match(new RegExp(`const ${name} = (\\{[\\s\\S]*?\\}|\\[[\\s\\S]*?\\]);`));
-    if (!m) throw new Error(`No encontré ${name} en index.html`);
-    return vm.runInNewContext(`(${m[1]})`);
-  };
   const faq = html.match(/<!-- FAQ-OBJECIONES:INICIO[^>]*-->([\s\S]*?)<!-- FAQ-OBJECIONES:FIN -->/);
   if (!faq) throw new Error('No encontré el bloque FAQ-OBJECIONES en index.html');
-  return {
-    GROUP_MAP: grab('GROUP_MAP'),
-    TIER_INFO: grab('TIER_INFO'),
-    TIER_SHORT_NAMES: grab('TIER_SHORT_NAMES'),
-    FAQ_HTML: faq[1].trim()
-  };
+  return { FAQ_HTML: faq[1].trim() };
 }
 
 // ---------------------------------------------------------------- páginas
@@ -71,14 +62,14 @@ const GIROS = [
   {
     group: 'comercios',
     file: 'sistemas-para-comercios-clubes-y-escuelas.html',
-    label: 'Comercios, clubes y escuelas',
-    title: 'Menú digital para restaurantes, sistema para clubes deportivos y escuelas | AM Kortex',
+    label: 'Comercios y clubes',
+    title: 'Menú digital para restaurantes y sistema para clubes deportivos | AM Kortex',
     description:
-      'Menú digital con pedidos directos a WhatsApp sin comisiones, sistema de torneos y ranking para clubes deportivos y organizador escolar. Con tu marca en 5 días a 3 semanas, desde $790/mes + IVA.',
-    h1: 'Menú digital, torneos y organización escolar con tu marca',
+      'Menú digital con pedidos directos a WhatsApp sin comisiones y sistema de torneos y ranking para clubes deportivos. Con tu marca en 5 días a 3 semanas, desde $790/mes + IVA.',
+    h1: 'Menú digital y torneos con tu marca',
     lede:
-      'Pedidos directos a tu WhatsApp sin pagar comisión a las apps, tablas de torneos que se calculan solas y avisos escolares que no se pierden en el chat. Sistemas probados, listos para personalizar.',
-    wa: 'Hola Andrés, vi la página de sistemas para comercios, clubes y escuelas de AM Kortex y quiero agendar una demo de 15 minutos.'
+      'Pedidos directos a tu WhatsApp sin pagar comisión a las apps y tablas de torneos que se calculan solas. Sistemas probados, listos para personalizar.',
+    wa: 'Hola Andrés, vi la página de sistemas para comercios y clubes de AM Kortex y quiero agendar una demo de 15 minutos.'
   },
   {
     group: 'empresas',
@@ -161,11 +152,10 @@ function tierCards(list, allPlatforms, TIER_INFO, names) {
     .sort((a, b) => a[0] - b[0])
     .map(([i, ps]) => {
       const p0 = ps[0];
-      const info = TIER_INFO[i] || { name: `Escalón ${i + 1}`, fit: '' };
+      const info = TIER_INFO[i] || { name: shortName(p0, names), fit: '' };
       return `
           <article class="tier-card">
             <div>
-              <span class="tier-num">Escalón ${i + 1}</span>
               <h3 class="tier-name">${esc(info.name)}</h3>
               <p class="tier-fit">${esc(info.fit)}</p>
             </div>
@@ -177,10 +167,10 @@ function tierCards(list, allPlatforms, TIER_INFO, names) {
               Costo inicial: <strong>$${fmt(p0.setupFee)}</strong> + IVA
               <span>La mensualidad empieza cuando ya funciona</span>
             </div>
-            <ul class="tier-systems" aria-label="Sistemas de este escalón en este giro">
+            <ul class="tier-systems" aria-label="Sistemas con este precio en este giro">
               ${ps.map((p) => `<li><a href="#${esc(p.id)}" class="tier-system-link">${esc(shortName(p, names))}</a></li>`).join('\n              ')}
             </ul>
-            <a class="btn btn-secondary" href="./?sistema=${esc(p0.id)}#cotizador-holo">Cotizar este escalón</a>
+            <a class="btn btn-secondary" href="./?sistema=${esc(p0.id)}#cotizador-holo">Cotizar en PDF</a>
           </article>`;
     })
     .join('');
@@ -234,7 +224,7 @@ function page(g, list, all, idx) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="site.css?v=10" />
+  <link rel="stylesheet" href="site.css?v=11" />
   <script src="analytics.js?v=1" defer></script>
 </head>
 <body>
@@ -248,10 +238,10 @@ function page(g, list, all, idx) {
         </span>
       </a>
       <nav class="b2b-nav-links" aria-label="Menú principal">
-        <a href="./#galeria-3d" class="b2b-nav-link">Todos los sistemas</a>
+        <a href="#sistemas" class="b2b-nav-link">Sistemas</a>
         <a href="#precios" class="b2b-nav-link">Precios</a>
         <a href="./#como-trabajamos" class="b2b-nav-link">Cómo trabajo</a>
-        <a href="./#cotizador-holo" class="b2b-nav-link">Cotizar</a>
+        <a href="#preguntas" class="b2b-nav-link">Preguntas</a>
       </nav>
       <a href="${esc(waLink(g.wa, `página ${g.label.toLowerCase()} · menú`))}" target="_blank" rel="noopener" class="btn btn-primary nav-cta">
         ${WA_ICON} <span>Agendar demo</span>
@@ -293,12 +283,12 @@ function page(g, list, all, idx) {
       <div class="container">
         <div class="section-header-split">
           <h2 class="section-h2">¿Cuánto cuesta?</h2>
-          <p class="section-desc">Precio cerrado por escalón: un costo inicial y una mensualidad fija, sin sorpresas.</p>
+          <p class="section-desc">Un costo inicial para arrancar y una mensualidad fija, que empieza cuando tu sistema ya funciona.</p>
         </div>
         <div class="tier-grid is-compact">${tierCards(list, all, TIER_INFO, TIER_SHORT_NAMES)}
         </div>
         <p class="pricing-note">Precios en MXN + IVA, con factura. Costo inicial al arrancar; la mensualidad empieza cuando el sistema ya funciona. Plazo mínimo de 12 meses y soporte de hasta 2 h/mes (horas adicionales a $500 + IVA).</p>
-        <p class="giro-others"><a href="./#precios">Ver los 4 escalones →</a></p>
+        <p class="giro-others"><a href="./#precios">Ver todos los precios →</a></p>
       </div>
     </section>
 
@@ -345,7 +335,7 @@ function page(g, list, all, idx) {
           <a href="${esc(waLink(g.wa, `página ${g.label.toLowerCase()} · cierre`))}" target="_blank" rel="noopener" class="btn btn-primary">Agenda una demo gratis de 15 min</a>
           <a href="./#cotizador-holo" class="btn btn-secondary">Cotizar en PDF</a>
         </div>
-        <p class="giro-others">También: ${others.map((o) => `<a href="${cleanHref(o.file)}">${esc(o.label)}</a>`).join(' · ')} · <a href="./">Todos los sistemas</a> · <a href="./#cual-me-conviene">¿Cuál me conviene? 3 preguntas</a></p>
+        <p class="giro-others">También: ${others.map((o) => `<a href="${cleanHref(o.file)}">${esc(o.label)}</a>`).join(' · ')} · <a href="/cual-me-conviene">¿Cuál me conviene? 3 preguntas</a></p>
       </div>
     </section>
   </main>
@@ -388,12 +378,196 @@ function page(g, list, all, idx) {
 `;
 }
 
+// ---------------------------------------------------------------- cuestionario y calculadora
+// Usa el mismo encabezado, pie y botón flotante que las páginas por giro.
+const TOOLS = {
+  group: 'ninguno',
+  file: 'cual-me-conviene.html',
+  label: '¿Cuál me conviene?',
+  title: '¿Qué sistema le conviene a mi negocio? Cuestionario y calculadora | AM Kortex',
+  description:
+    'Contesta 3 preguntas y descubre qué sistema va con tu negocio, cuánto cuesta y en cuánto tiempo queda listo. Incluye calculadora para saber si la mensualidad se paga sola.',
+  h1: '',
+  lede: '',
+  wa: 'Hola Andrés, vi la página "¿Cuál me conviene?" de AM Kortex y quiero agendar una demo de 15 minutos.'
+};
+
+const TOOLS_MAIN = `  <main>
+    <!-- Cuestionario: lógica en quiz.js -->
+    <section class="quiz-band" id="cual-me-conviene">
+      <div class="container">
+        <div class="section-header-split reveal-item">
+          <h1 class="section-h2">¿Cuál sistema me conviene?</h1>
+          <p class="section-desc">Contesta 3 preguntas y te digo qué sistema va con tu negocio, cuánto cuesta y en cuánto tiempo queda listo.</p>
+        </div>
+        <div class="quiz-card" id="quizRoot" aria-live="polite">
+          <noscript>Escríbeme por WhatsApp al 443 143 3732 y te recomiendo el sistema para tu negocio.</noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="roi-band" id="calculadora-impacto">
+      <div class="container">
+        <div class="section-header-split reveal-item">
+          <h2 class="section-h2">¿Cuánto te está costando no tenerlo?</h2>
+          <p class="section-desc">
+            Mueve las barras con los números de tu negocio y mira una estimación de lo que podrías recuperar cada mes.
+          </p>
+        </div>
+
+        <div class="roi-split">
+          <div class="roi-controls-panel">
+            <fieldset class="roi-tier-field">
+              <legend>¿Qué tipo de sistema necesitas?</legend>
+              <div class="roi-tier-options" id="roiTierOptions"></div>
+            </fieldset>
+
+            <div class="slider-field">
+              <div class="slider-head">
+                <span>Citas, pedidos o servicios por semana</span>
+                <span class="slider-figure" id="roiClientsVal">45 / sem</span>
+              </div>
+              <input type="range" min="10" max="250" step="5" value="45" class="range-input" id="roiClientsRange" aria-label="Citas, pedidos o servicios por semana" />
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-head">
+                <span>Lo que gasta en promedio cada cliente</span>
+                <span class="slider-figure" id="roiTicketVal">$450 MXN</span>
+              </div>
+              <input type="range" min="150" max="5000" step="50" value="450" class="range-input" id="roiTicketRange" aria-label="Lo que gasta en promedio cada cliente" />
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-head">
+                <span>De cada 100, ¿cuántos se te van por no contestar a tiempo?</span>
+                <span class="slider-figure" id="roiLostVal">10 de 100</span>
+              </div>
+              <input type="range" min="2" max="30" step="1" value="10" class="range-input" id="roiLostRange" aria-label="De cada 100 clientes, cuántos se van por no contestar a tiempo" />
+            </div>
+          </div>
+
+          <div class="roi-results">
+            <div class="roi-kpi-grid">
+              <div class="roi-kpi-cell spotlight-panel reveal-item">
+                <div class="roi-kpi-num" id="roiHoursSaved">36 hrs</div>
+                <div class="roi-kpi-label">Horas libres al mes (est.)</div>
+                <div class="roi-kpi-sub">Menos captura y confirmaciones</div>
+              </div>
+              <div class="roi-kpi-cell spotlight-panel reveal-item reveal-d1">
+                <div class="roi-kpi-num" id="roiExtraClients">+10</div>
+                <div class="roi-kpi-label">Clientes recuperados al mes (est.)</div>
+                <div class="roi-kpi-sub">La mitad de los que hoy se te van</div>
+              </div>
+              <div class="roi-kpi-cell spotlight-panel reveal-item reveal-d2">
+                <div class="roi-kpi-num" style="color:var(--color-ink-amber);" id="roiExtraMoney">+$4,500</div>
+                <div class="roi-kpi-label">Ingreso recuperado al mes (est.)</div>
+                <div class="roi-kpi-sub">Clientes recuperados × tu ticket</div>
+              </div>
+            </div>
+
+            <div class="roi-verdict spotlight-panel" id="roiVerdict" aria-live="polite">
+              <div class="roi-bars" aria-hidden="true">
+                <div class="roi-bar-row">
+                  <span class="roi-bar-label">Lo que recuperas</span>
+                  <span class="roi-bar-track"><span class="roi-bar-fill is-gain" id="roiBarGain"></span></span>
+                  <span class="roi-bar-value" id="roiBarGainVal">$0</span>
+                </div>
+                <div class="roi-bar-row">
+                  <span class="roi-bar-label">Mensualidad con IVA</span>
+                  <span class="roi-bar-track"><span class="roi-bar-fill is-cost" id="roiBarCost"></span></span>
+                  <span class="roi-bar-value" id="roiBarCostVal">$0</span>
+                </div>
+              </div>
+              <p class="roi-verdict-main" id="roiVerdictMain"></p>
+              <p class="roi-verdict-sub" id="roiVerdictSub"></p>
+              <a class="btn btn-primary roi-wa-btn" id="roiWaBtn" href="https://wa.me/524431433732" target="_blank" rel="noopener">Platicar estos números por WhatsApp</a>
+            </div>
+          </div>
+        </div>
+        <p class="roi-assumptions">
+          Estimación ilustrativa, no garantía. Supone unos 10 minutos ahorrados de captura y confirmación por cita o pedido,
+          y que el sistema recupera la mitad de los clientes que hoy se te van por no contestar a tiempo. Es ingreso, no utilidad:
+          la comparación usa la mensualidad con IVA. Tu resultado depende de tu operación.
+        </p>
+
+        <div class="table-container reveal-item">
+          <table class="b2b-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th style="color:var(--color-ink-red);">Seguir en Excel o libreta</th>
+                <th>Agencia tradicional</th>
+                <th class="col-win">AM Kortex</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>¿Cuándo empiezas?</td>
+                <td data-label="Seguir en Excel o libreta">Hoy, con el mismo desorden</td>
+                <td data-label="Agencia tradicional">En 3 a 5 meses</td>
+                <td data-label="AM Kortex" class="col-win">En 2 a 4 semanas</td>
+              </tr>
+              <tr>
+                <td>¿Cuánto cuesta?</td>
+                <td data-label="Seguir en Excel o libreta">Costo oculto: horas de captura, errores y citas perdidas</td>
+                <td data-label="Agencia tradicional">Proyecto desde cero, normalmente de $50,000 MXN en adelante</td>
+                <td data-label="AM Kortex" class="col-win">Desde $790/mes + IVA, más un costo inicial</td>
+              </tr>
+              <tr>
+                <td>¿Sabes qué vas a recibir?</td>
+                <td data-label="Seguir en Excel o libreta">Errores de captura todos los días</td>
+                <td data-label="Agencia tradicional">Lo ves hasta que lo terminan</td>
+                <td data-label="AM Kortex" class="col-win">Lo pruebas en vivo antes de pagar</td>
+              </tr>
+              <tr>
+                <td>¿Quién te atiende?</td>
+                <td data-label="Seguir en Excel o libreta">Tú solo</td>
+                <td data-label="Agencia tradicional">Vendedores e intermediarios</td>
+                <td data-label="AM Kortex" class="col-win">Yo, Andrés Montoya, directo</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="giro-cta-band">
+      <div class="container">
+        <h2 class="section-h2">¿Lo vemos funcionando con tu negocio?</h2>
+        <p>En 15 minutos te muestro el sistema en vivo y te digo con franqueza si te conviene. Gratis y sin compromiso.</p>
+        <div class="hero-cta-group">
+          <a href="${esc(waLink(TOOLS.wa, 'página cuál me conviene · cierre'))}" target="_blank" rel="noopener" class="btn btn-primary">Agenda una demo gratis de 15 min</a>
+          <a href="./#precios" class="btn btn-secondary">Ver precios</a>
+        </div>
+      </div>
+    </section>
+  </main>`;
+
+function toolsPage() {
+  const html = page(TOOLS, [], all, idx);
+  return html
+    .replace(/  <main>[\s\S]*<\/main>/, () => TOOLS_MAIN)
+    .replace(/página ¿cuál me conviene\?/g, 'página cuál me conviene')
+    .replaceAll(encodeURIComponent('página ¿cuál me conviene?'), encodeURIComponent('página cuál me conviene'))
+    .replace(/<a href="#sistemas" class="b2b-nav-link">/, '<a href="./#sistemas-reales" class="b2b-nav-link">')
+    .replace(/<a href="#precios" class="b2b-nav-link">/, '<a href="./#precios" class="b2b-nav-link">')
+    .replace(/<a href="#preguntas" class="b2b-nav-link">/, '<a href="./#preguntas" class="b2b-nav-link">')
+    .replace('<body>', '<body data-executive-mode="true">')
+    .replace(/  <script>\n    \/\/ WhatsApp flotante[\s\S]*?<\/script>\n/, () =>
+      ['app.js?v=13', 'visual-fx.js?v=10', 'quiz.js?v=2', 'calculadora.js?v=1'].map((s) => `  <script src="${s}" defer></script>\n`).join('')
+    );
+}
+
 // ---------------------------------------------------------------- main
-const all = loadPlatforms();
-const idx = loadFromIndex();
+const win = loadPlatforms();
+const all = win.PLATFORMS;
+const idx = { ...loadFromIndex(), GROUP_MAP: win.GROUP_MAP, TIER_INFO: win.TIER_INFO, TIER_SHORT_NAMES: win.TIER_SHORT_NAMES };
 for (const g of GIROS) {
   const list = all.filter((p) => idx.GROUP_MAP[p.id] === g.group);
   if (!list.length) throw new Error(`El giro ${g.group} no tiene sistemas`);
   fs.writeFileSync(path.join(ROOT, g.file), page(g, list, all, idx));
   console.log(`✓ ${g.file} (${list.length} sistemas)`);
 }
+fs.writeFileSync(path.join(ROOT, TOOLS.file), toolsPage());
+console.log(`✓ ${TOOLS.file}`);

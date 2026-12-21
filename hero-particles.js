@@ -11,7 +11,7 @@
   const label = document.getElementById('kxNowLabel');
   const nowPill = hero.querySelector('.kx-now');
   const cards = Array.from(hero.querySelectorAll('.kx-giro'));
-  const NAMES = ['Citas y agendas', 'Comercios, clubes y escuelas', 'Empresas y logística'];
+  const NAMES = ['Citas y agendas', 'Comercios y clubes', 'Empresas y logística'];
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let renderer;

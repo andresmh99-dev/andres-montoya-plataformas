@@ -31,7 +31,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="site.css?v=10" />
+  <link rel="stylesheet" href="site.css?v=11" />
   <script src="analytics.js?v=1" defer></script>
 </head>
 <body>
@@ -45,10 +45,10 @@
         </span>
       </a>
       <nav class="b2b-nav-links" aria-label="Menú principal">
-        <a href="./#galeria-3d" class="b2b-nav-link">Todos los sistemas</a>
+        <a href="#sistemas" class="b2b-nav-link">Sistemas</a>
         <a href="#precios" class="b2b-nav-link">Precios</a>
         <a href="./#como-trabajamos" class="b2b-nav-link">Cómo trabajo</a>
-        <a href="./#cotizador-holo" class="b2b-nav-link">Cotizar</a>
+        <a href="#preguntas" class="b2b-nav-link">Preguntas</a>
       </nav>
       <a href="https://wa.me/524431433732?text=Hola%20Andr%C3%A9s%2C%20vi%20la%20p%C3%A1gina%20de%20sistemas%20para%20empresas%20y%20log%C3%ADstica%20de%20AM%20Kortex%20y%20quiero%20agendar%20una%20demo%20de%2015%20minutos.%0A%0A%5BDesde%3A%20p%C3%A1gina%20empresas%20y%20log%C3%ADstica%20%C2%B7%20men%C3%BA%5D" target="_blank" rel="noopener" class="btn btn-primary nav-cta">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> <span>Agendar demo</span>
@@ -208,14 +208,13 @@
       <div class="container">
         <div class="section-header-split">
           <h2 class="section-h2">¿Cuánto cuesta?</h2>
-          <p class="section-desc">Precio cerrado por escalón: un costo inicial y una mensualidad fija, sin sorpresas.</p>
+          <p class="section-desc">Un costo inicial para arrancar y una mensualidad fija, que empieza cuando tu sistema ya funciona.</p>
         </div>
         <div class="tier-grid is-compact">
           <article class="tier-card">
             <div>
-              <span class="tier-num">Escalón 1</span>
-              <h3 class="tier-name">Comercial Web</h3>
-              <p class="tier-fit">Página comercial con menú, catálogo o cotizador en vivo.</p>
+              <h3 class="tier-name">Página con menú o cotizador</h3>
+              <p class="tier-fit">Restaurantes y empresas que quieren recibir pedidos o cotizar desde su propia página.</p>
             </div>
             <div class="tier-price">
               <span class="tier-price-main">$790<small> /mes</small></span>
@@ -225,16 +224,15 @@
               Costo inicial: <strong>$4,000</strong> + IVA
               <span>La mensualidad empieza cuando ya funciona</span>
             </div>
-            <ul class="tier-systems" aria-label="Sistemas de este escalón en este giro">
+            <ul class="tier-systems" aria-label="Sistemas con este precio en este giro">
               <li><a href="#incubeit-landing" class="tier-system-link">INCUBEIT</a></li>
             </ul>
-            <a class="btn btn-secondary" href="./?sistema=incubeit-landing#cotizador-holo">Cotizar este escalón</a>
+            <a class="btn btn-secondary" href="./?sistema=incubeit-landing#cotizador-holo">Cotizar en PDF</a>
           </article>
           <article class="tier-card">
             <div>
-              <span class="tier-num">Escalón 4</span>
-              <h3 class="tier-name">Empresarial B2B</h3>
-              <p class="tier-fit">Operación, logística y cotización para empresas que venden a empresas.</p>
+              <h3 class="tier-name">Logística y empresas</h3>
+              <p class="tier-fit">Embarques, cobranza y cotizador para empresas que venden a otras empresas.</p>
             </div>
             <div class="tier-price">
               <span class="tier-price-main">$3,600<small> /mes</small></span>
@@ -244,15 +242,15 @@
               Costo inicial: <strong>$15,000</strong> + IVA
               <span>La mensualidad empieza cuando ya funciona</span>
             </div>
-            <ul class="tier-systems" aria-label="Sistemas de este escalón en este giro">
+            <ul class="tier-systems" aria-label="Sistemas con este precio en este giro">
               <li><a href="#control-ops" class="tier-system-link">InLog Operaciones</a></li>
               <li><a href="#inlog-quoter" class="tier-system-link">InLog Cotizador</a></li>
             </ul>
-            <a class="btn btn-secondary" href="./?sistema=control-ops#cotizador-holo">Cotizar este escalón</a>
+            <a class="btn btn-secondary" href="./?sistema=control-ops#cotizador-holo">Cotizar en PDF</a>
           </article>
         </div>
         <p class="pricing-note">Precios en MXN + IVA, con factura. Costo inicial al arrancar; la mensualidad empieza cuando el sistema ya funciona. Plazo mínimo de 12 meses y soporte de hasta 2 h/mes (horas adicionales a $500 + IVA).</p>
-        <p class="giro-others"><a href="./#precios">Ver los 4 escalones →</a></p>
+        <p class="giro-others"><a href="./#precios">Ver todos los precios →</a></p>
       </div>
     </section>
 
@@ -275,7 +273,7 @@
             </thead>
             <tbody>
               <tr><td>Tu marca</td><td data-label="App genérica">Normalmente con su logotipo o su dirección web</td><td data-label="AM Kortex" class="col-win">Tu logotipo, tus colores y tu propio dominio .com</td></tr>
-              <tr><td>WhatsApp</td><td data-label="App genérica">Recordatorios automáticos</td><td data-label="AM Kortex" class="col-win">Contesta mensajes y notas de voz 24/7 y agenda en la misma conversación</td></tr>
+              <tr><td>WhatsApp</td><td data-label="App genérica">Recordatorios; algunas también contestan y agendan con IA, normalmente en sus planes más caros</td><td data-label="AM Kortex" class="col-win">En el sistema para salones y spas, contesta mensajes y notas de voz 24/7 y agenda, incluido en la mensualidad</td></tr>
               <tr><td>Tus clientes</td><td data-label="App genérica">En algunas, tu negocio aparece junto a otros de tu zona</td><td data-label="AM Kortex" class="col-win">Solo te ven a ti</td></tr>
               <tr><td>Comisiones</td><td data-label="App genérica">Algunas cobran por cliente nuevo o por cobro en línea</td><td data-label="AM Kortex" class="col-win">Sin comisiones: pagas tu mensualidad fija</td></tr>
               <tr><td>A tu medida</td><td data-label="App genérica">Funciona igual para todos sus usuarios</td><td data-label="AM Kortex" class="col-win">Se adapta a tus servicios, reglas y procesos</td></tr>
@@ -358,7 +356,7 @@
           <a href="https://wa.me/524431433732?text=Hola%20Andr%C3%A9s%2C%20vi%20la%20p%C3%A1gina%20de%20sistemas%20para%20empresas%20y%20log%C3%ADstica%20de%20AM%20Kortex%20y%20quiero%20agendar%20una%20demo%20de%2015%20minutos.%0A%0A%5BDesde%3A%20p%C3%A1gina%20empresas%20y%20log%C3%ADstica%20%C2%B7%20cierre%5D" target="_blank" rel="noopener" class="btn btn-primary">Agenda una demo gratis de 15 min</a>
           <a href="./#cotizador-holo" class="btn btn-secondary">Cotizar en PDF</a>
         </div>
-        <p class="giro-others">También: <a href="/sistemas-de-citas-y-agendas">Citas y agendas</a> · <a href="/sistemas-para-comercios-clubes-y-escuelas">Comercios, clubes y escuelas</a> · <a href="./">Todos los sistemas</a> · <a href="./#cual-me-conviene">¿Cuál me conviene? 3 preguntas</a></p>
+        <p class="giro-others">También: <a href="/sistemas-de-citas-y-agendas">Citas y agendas</a> · <a href="/sistemas-para-comercios-clubes-y-escuelas">Comercios y clubes</a> · <a href="/cual-me-conviene">¿Cuál me conviene? 3 preguntas</a></p>
       </div>
     </section>
   </main>
@@ -376,7 +374,7 @@
       </div>
       <nav class="footer-giros" aria-label="Soluciones por giro">
         <a href="/sistemas-de-citas-y-agendas">Citas y agendas</a>
-        <a href="/sistemas-para-comercios-clubes-y-escuelas">Comercios, clubes y escuelas</a>
+        <a href="/sistemas-para-comercios-clubes-y-escuelas">Comercios y clubes</a>
         <a href="/sistemas-para-empresas-y-logistica" aria-current="page">Empresas y logística</a>
       </nav>
     </div>

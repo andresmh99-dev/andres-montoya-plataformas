@@ -5,23 +5,25 @@
    separador de día o una pausa. "step" ilumina el punto de la lista de la izquierda.
    ========================================================================== */
 (function () {
+  // Sigue lo que hace de verdad el asistente de Nail Room: ofrece horarios libres, pide confirmar
+  // el resumen, agenda, y la víspera a las 9:00 manda el recordatorio con Confirmar / Cancelar.
   const SCRIPT = [
     { type: 'day', text: 'Martes · 11:48 p.m.', step: 1 },
-    { type: 'voice', from: 'client', dur: '0:06', transcript: '“Hola, ¿tienen lugar mañana para uñas en gel?”', time: '11:48 p.m.' },
-    { type: 'msg', from: 'bot', text: '¡Hola, Mariana! Mañana miércoles tengo libre para uñas en gel:', chips: ['10:00', '12:30', '5:00 p.m.'], time: '11:48 p.m.', step: 2 },
+    { type: 'voice', from: 'client', dur: '0:06', transcript: '“Hola, ¿tienen lugar el viernes para uñas en gel?”', time: '11:48 p.m.' },
+    { type: 'msg', from: 'bot', text: '¡Hola, Mariana! El viernes tengo libre para uñas en gel:', chips: ['10:00', '12:30', '5:00 p.m.'], time: '11:48 p.m.', step: 2 },
     { type: 'pick', chip: '12:30' },
     { type: 'msg', from: 'client', text: '12:30', time: '11:49 p.m.' },
-    { type: 'msg', from: 'bot', text: 'Listo: uñas en gel con Karla, miércoles 12:30. Para apartar tu lugar deja un anticipo de $100 con tarjeta.', button: 'Pagar anticipo', time: '11:49 p.m.', step: 3 },
-    { type: 'msg', from: 'client', text: 'Ya quedó, gracias', time: '11:51 p.m.' },
+    { type: 'msg', from: 'bot', text: 'Uñas en gel con Karla, viernes 12:30 p.m. ¿La agendo?', chips: ['Sí, agendar', 'Otro horario'], time: '11:49 p.m.', step: 3 },
+    { type: 'pick', chip: 'Sí, agendar' },
+    { type: 'msg', from: 'client', text: 'Sí, agendar', time: '11:50 p.m.' },
     { type: 'toast' },
-    { type: 'msg', from: 'bot', text: 'Recibimos tu anticipo. ¡Te esperamos!', time: '11:51 p.m.' },
-    { type: 'day', text: 'Miércoles · 9:00 a.m.', step: 4 },
-    { type: 'msg', from: 'bot', text: 'Buenos días, Mariana. Te esperamos hoy a las 12:30 para tus uñas en gel. ¿Confirmas?', chips: ['Confirmo', 'Cambiar hora'], time: '9:00 a.m.' },
-    { type: 'pick', chip: 'Confirmo' },
-    { type: 'msg', from: 'client', text: 'Confirmo', time: '9:04 a.m.' },
-    { type: 'msg', from: 'bot', text: '¡Perfecto! Nos vemos al rato.', time: '9:04 a.m.' }
+    { type: 'msg', from: 'bot', text: 'Listo, tu cita quedó agendada. ¡Te esperamos!', time: '11:50 p.m.' },
+    { type: 'day', text: 'Jueves · 9:00 a.m.', step: 4 },
+    { type: 'msg', from: 'bot', text: '¡Hola, Mariana! Te recordamos tu cita de uñas en gel mañana viernes a las 12:30 p.m. ¿Nos confirmas tu asistencia?', chips: ['Confirmar', 'Cancelar'], time: '9:00 a.m.' },
+    { type: 'pick', chip: 'Confirmar' },
+    { type: 'msg', from: 'client', text: 'Confirmar', time: '9:04 a.m.' },
+    { type: 'msg', from: 'bot', text: '¡Gracias! Nos vemos mañana.', time: '9:04 a.m.' }
   ];
-
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   function init() {

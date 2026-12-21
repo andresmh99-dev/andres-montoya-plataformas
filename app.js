@@ -1,6 +1,6 @@
 /* ==========================================================================
    ANDRÉS MONTOYA HERNÁNDEZ — CATÁLOGO DE PÁGINAS Y SISTEMAS DIGITALES (app.js)
-   Datos de los 9 sistemas (precios, textos y enlaces) + generador del PDF de propuesta.
+   Datos de los 8 sistemas (precios, textos y enlaces) + generador del PDF de propuesta.
    Lo usan index.html y scripts/generar-paginas-giro.mjs (páginas por giro).
    WhatsApp Oficial: +52 443 143 3732
    ========================================================================== */
@@ -326,50 +326,6 @@ const PLATFORMS = [
     ]
   },
   {
-    id: 'family-os',
-    name: 'Family OS · Organizador Escolar y Familiar',
-    repo: 'andresmh99-dev/agenda-familiar',
-    repoUrl: 'https://github.com/andresmh99-dev/agenda-familiar',
-    liveUrl: 'https://family-os-ten.vercel.app',
-    displayDomain: 'Demo en desarrollo',
-    inDevelopment: true,
-    category: 'personas',
-    sectorLabel: 'Familias con Hijos, Colegios y Asociaciones de Padres',
-    statusLabel: 'En desarrollo · Demo disponible',
-    setupFee: 5200,
-    monthlyFee: 1190,
-    codeReadyPct: 82,
-    timeEstimate: '1 a 2 semanas',
-    tagline:
-      'Reenvía cualquier aviso de la escuela, circular en PDF o foto del grupo de WhatsApp y conviértelo en segundos en un plan familiar compartido.',
-    idealFor:
-      'Familias ocupadas, colegios privados, kínders, academias infantiles y grupos de papás que quieren que no se les pase ningún evento o material escolar.',
-    problemSolved:
-      'En los grupos de WhatsApp del colegio mandan decenas de mensajes, fotos y PDFs con fechas de exámenes, festivales, pagos y materiales (como "mañana traer cartulina verde"), y todo se olvida o recae en una sola persona en casa.',
-    solutionBuilt:
-      'Una aplicación muy sencilla en el celular donde solo reenvías o subes el aviso de la escuela; el sistema lee la imagen o el PDF solo y saca la fecha, a qué hijo le toca, qué material hay que comprar y cuánto hay que pagar, compartiéndolo entre mamá y papá.',
-    highlights: [
-      'Lee circulares en PDF, fotos y mensajes de la escuela sin escribir a mano',
-      'Separa solito qué día es el evento, qué material llevar y qué pago hacer',
-      'Calendario compartido entre mamá, papá y familia para repartir pendientes',
-      'Manda recordatorios a tiempo para que nunca se olvide nada del colegio'
-    ],
-    modulesDetailed: [
-      'Lectura automática de circulares escolares y fotos con un botón para confirmar antes de guardar en el calendario.',
-      'Color e identificación por cada hijo, escuela o actividad de la tarde (natación, inglés, fútbol, pediatra).',
-      'Permite asignar quién se encarga de cada pendiente (ej. "Papá compra el material", "Mamá hace la transferencia").',
-      'Información 100% privada: cada familia tiene su propio espacio seguro donde nadie externo puede ver sus actividades.'
-    ],
-    stack: [
-      'Muy Fácil de Usar en Celular',
-      'Lee Fotos y PDFs de la Escuela',
-      'Calendario Compartido Mamá y Papá',
-      'Avisa Materiales y Pagos',
-      'Recordatorios a Tiempo',
-      '100% Privado para tu Familia'
-    ]
-  },
-  {
     id: 'incubeit-landing',
     name: 'INCUBEIT · Página Comercial con Cotizador en Vivo',
     repo: 'andresmh99-dev/incubeit-landing',
@@ -414,6 +370,32 @@ const PLATFORMS = [
 
 window.OWNER_INFO = OWNER_INFO;
 window.PLATFORMS = PLATFORMS;
+
+// Giro al que pertenece cada sistema (portada y páginas por giro)
+const GROUP_MAP = {
+  nailroomspa: 'citas',
+  'agenda-fenix': 'citas',
+  'psicoterapia-conductual': 'citas',
+  'lievitum-pizzalab': 'comercios',
+  'escalera-britania': 'comercios',
+  'control-ops': 'empresas',
+  'inlog-quoter': 'empresas',
+  'incubeit-landing': 'empresas'
+};
+
+// Un nombre por cada mensualidad distinta, de menor a mayor
+const TIER_INFO = [
+  { name: 'Página con menú o cotizador', fit: 'Restaurantes y empresas que quieren recibir pedidos o cotizar desde su propia página.' },
+  { name: 'Consultorio independiente', fit: 'Psicólogos, médicos y terapeutas que atienden solos: agenda, expediente y recordatorios.' },
+  { name: 'Salones, spas, clínicas y clubes', fit: 'Negocios con recepción o varias personas: citas, reservas y un usuario para cada quien.' },
+  { name: 'Logística y empresas', fit: 'Embarques, cobranza y cotizador para empresas que venden a otras empresas.' }
+];
+
+const TIER_SHORT_NAMES = { 'control-ops': 'InLog Operaciones', 'inlog-quoter': 'InLog Cotizador' };
+
+window.GROUP_MAP = GROUP_MAP;
+window.TIER_INFO = TIER_INFO;
+window.TIER_SHORT_NAMES = TIER_SHORT_NAMES;
 
 const state = {
   filter: 'all',

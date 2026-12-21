@@ -53,13 +53,6 @@
       shortPitch: 'Cotizador comercial B2B: tu equipo o tu cliente ingresa los datos del servicio, el sistema calcula costos y márgenes al instante y descarga una propuesta formal en PDF.',
       visualKpis: ['⚡ Cotizaciones en Segundos', '💰 Margen de Ganancia Protegido', '📄 Propuesta PDF con tu Marca']
     },
-    'family-os': {
-      screenshot: 'assets/screenshots/family-os.svg',
-      livePreviewUrl: 'https://family-os-ten.vercel.app',
-      problemSolved: 'Olvidos de eventos escolares, pagos o tareas por tener todo en chats de WhatsApp.',
-      shortPitch: 'Organizador inteligente: reenvías cualquier circular escolar o aviso de WhatsApp y lo convierte automáticamente en fechas, recordatorios y pendientes compartidos.',
-      visualKpis: ['👨‍👩‍👧‍👦 Calendario Compartido', '📄 Lee Circulares Escolares', '✅ Alertas de Pagos y Tareas']
-    },
     'incubeit-landing': {
       screenshot: 'assets/screenshots/incubeit-landing.svg',
       livePreviewUrl: 'https://incube-it.com/',
