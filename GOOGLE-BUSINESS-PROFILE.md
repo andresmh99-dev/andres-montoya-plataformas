@@ -30,7 +30,7 @@ Copia y pega:
 ```
 Hago sistemas web para que ningún cliente se te escape: agendas con citas y recordatorios por WhatsApp, menús con pedidos directos, cotizadores y control de embarques. Ya los usan negocios reales como Nail Room Spa, Consultorios Fénix, Escalera Britania e InLog.
 
-Cada sistema se adapta a tu marca y a tu forma de trabajar, y queda listo en 2 a 4 semanas. Pagas un costo inicial y una mensualidad fija que incluye servidor, dominio .com, respaldos y soporte directo. La mensualidad empieza cuando ya lo ves funcionando.
+Cada sistema se adapta a tu marca y a tu forma de trabajar, y queda listo en 2 a 4 semanas (logística, de 3 a 5). Pagas un costo inicial y una mensualidad fija que incluye servidor, dominio .com, respaldos y soporte directo. La mensualidad empieza cuando ya lo ves funcionando.
 
 Soy Andrés Montoya y te atiendo yo, sin vendedores ni intermediarios. Agenda una demo gratis de 15 minutos y te muestro el sistema en vivo.
 ```
