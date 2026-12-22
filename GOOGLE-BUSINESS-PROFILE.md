@@ -46,7 +46,7 @@ Agrega uno por cada precio. En "precio" pon la mensualidad; en la descripción, 
 | Página comercial con pedidos o cotizador | Desde $790/mes + IVA | Menú, catálogo o cotizador en vivo con tu marca. Costo inicial desde $4,000 + IVA. |
 | Agenda para consultorio | Desde $1,190/mes + IVA | Agenda en línea, expediente y avisos por WhatsApp. Costo inicial desde $5,200 + IVA. |
 | Sistema de citas y recepción con WhatsApp | Desde $2,190/mes + IVA | Citas, reservas, anticipos y varios usuarios. Costo inicial desde $8,900 + IVA. |
-| Sistema empresarial de operación y logística | Desde $3,600/mes + IVA | Embarques, rastreo, cotizaciones y cobranza para empresas. Costo inicial desde $15,000 + IVA. |
+| Sistema empresarial de operación y logística | Desde $4,900/mes + IVA | Embarques, rastreo, cotizaciones y cobranza para empresas. Costo inicial desde $18,000 + IVA. |
 
 ---
 

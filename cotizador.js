@@ -90,8 +90,8 @@
       const priceEl = document.getElementById('holoQuotePrice');
       document.getElementById('holoQuoteModeLabel').textContent = 'Plan Mensual Todo Incluido (MXN + IVA):';
       animateNumber(priceEl, p.monthlyFee, (v) => `$${v.toLocaleString('es-MX')} / mes`);
-      document.getElementById('holoQuoteSub').textContent = `+ Costo inicial de $${p.setupFee.toLocaleString('es-MX')} MXN + IVA · plazo mínimo 12 meses`;
-      hostNote.innerHTML = '<strong>Todo incluido:</strong> Servidor, dominio .com, respaldos y soporte hasta 2 h/mes';
+      document.getElementById('holoQuoteSub').textContent = `+ Costo inicial de $${p.setupFee.toLocaleString('es-MX')} MXN + IVA: mitad al arrancar y mitad cuando ya funciona. Plazo mínimo de 6 meses`;
+      hostNote.innerHTML = `<strong>Todo incluido:</strong> Servidor, dominio .com, respaldos y hasta ${p.soporte} de soporte al mes`;
     }
 
     sel.addEventListener('change', updateQuote);

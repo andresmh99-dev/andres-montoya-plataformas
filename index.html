@@ -246,11 +246,11 @@
     <div class="container">
       <div class="section-header-split reveal-item">
         <h2 class="section-h2">¿Cuánto cuesta?</h2>
-        <p class="section-desc">Un costo inicial para arrancar y una mensualidad fija, que empieza cuando tu sistema ya funciona. No te cobro comisión por cita ni por pedido.</p>
+        <p class="section-desc">Un costo inicial en dos partes: mitad al arrancar y mitad cuando ya lo ves funcionando. La mensualidad es fija y también empieza hasta entonces. No te cobro comisión por cita ni por pedido.</p>
       </div>
       <div class="tier-grid" id="tierGrid"></div>
       <p class="tier-swipe-hint" aria-hidden="true">Desliza para ver los 4 precios &rarr;</p>
-      <p class="pricing-note"><strong>Todos incluyen</strong> servidor, base de datos, respaldos, dominio .com, capacitación y soporte de hasta 2 h/mes (horas adicionales a $500 + IVA). Precios en MXN + IVA, con factura. Plazo mínimo de 12 meses.</p>
+      <p class="pricing-note"><strong>Todos incluyen</strong> servidor, base de datos, respaldos, dominio .com, capacitación y soporte cada mes (horas adicionales a $500 + IVA). Precios en MXN + IVA, con factura. Plazo mínimo de 6 meses. <strong>Si pagas el año por adelantado, pagas 10 meses y recibes 12.</strong></p>
       <p class="pricing-help">¿No sabes cuál te toca? <a href="/cual-me-conviene">Contesta 3 preguntas</a> o <a href="/cual-me-conviene#calculadora-impacto">calcula si te conviene</a>.</p>
 
       <details class="quoter-details" id="cotizador-holo">
@@ -333,8 +333,8 @@
           <p>Antes de empezar recibes una propuesta en PDF con funciones, fecha de entrega y precio fijo.</p>
         </div>
         <div class="guarantee-item">
-          <strong>La mensualidad empieza cuando lo ves funcionando</strong>
-          <p>Con el costo inicial arranco tu proyecto. La primera mensualidad se cobra hasta que tu sistema ya está operando con tu marca.</p>
+          <strong>Lo demás lo pagas cuando lo ves funcionando</strong>
+          <p>Arrancas con la mitad del costo inicial. La otra mitad y la primera mensualidad se cobran hasta que tu sistema ya está operando con tu marca.</p>
         </div>
       </div>
 
@@ -354,7 +354,7 @@
             <span>¿Cómo se paga?</span>
             <span class="faq-plus">+</span>
           </summary>
-          <p>Con un <strong>Plan Mensual Todo Incluido</strong>. Pagas un <strong>costo inicial</strong> al arrancar, que cubre adaptar el sistema a tu negocio y a tu marca. La <strong>mensualidad</strong> empieza cuando ya lo ves funcionando y cubre servidor, base de datos, respaldos, dominio <code>.com</code> y soporte directo con ajustes y mejoras de hasta 2 horas al mes (horas adicionales a $500 + IVA). El plazo mínimo es de 12 meses.</p>
+          <p>Con un <strong>Plan Mensual Todo Incluido</strong>. El <strong>costo inicial</strong> cubre adaptar el sistema a tu negocio y a tu marca, y lo pagas en dos partes: la mitad al arrancar y la otra mitad cuando ya lo ves funcionando. La <strong>mensualidad</strong> empieza cuando ya lo ves funcionando y cubre servidor, base de datos, respaldos, dominio <code>.com</code> y soporte directo con ajustes y mejoras (de 30 minutos a 3 horas al mes, según tu plan; horas adicionales a $500 + IVA). El plazo mínimo es de 6 meses. Si prefieres pagar el año por adelantado, pagas 10 meses y recibes 12.</p>
         </details>
 
         <details class="faq-row">
@@ -424,7 +424,7 @@
             <span>¿Qué pasa con mi información si cancelo?</span>
             <span class="faq-plus">+</span>
           </summary>
-          <p>Tu información es tuya. Si cancelas el Plan Mensual (después del plazo mínimo de 12 meses), te entrego tus datos en Excel o CSV dentro de los 30 días siguientes y te transfiero tu dominio. Una vez entregados, se borran de los servidores.</p>
+          <p>Tu información es tuya. Si cancelas el Plan Mensual (después del plazo mínimo de 6 meses), te entrego tus datos en Excel o CSV dentro de los 30 días siguientes y te transfiero tu dominio. Una vez entregados, se borran de los servidores.</p>
         </details>
 
         <details class="faq-row">
@@ -448,7 +448,7 @@
             <span>¿Cuánto cuestan los cambios después de la entrega?</span>
             <span class="faq-plus">+</span>
           </summary>
-          <p>Tu mensualidad incluye hasta 2 horas al mes de ajustes y mejoras. Los cambios que pasen de lo incluido en tu plan se cobran a <strong>$500 por hora + IVA</strong>. Antes de empezar te digo cuántas horas lleva, para que apruebes el costo.</p>
+          <p>Tu mensualidad ya incluye ajustes y mejoras: hasta 30 minutos al mes en páginas con menú o cotizador, 1 hora en consultorios, 2 horas en salones, clínicas y clubes, y 3 horas en logística y empresas. Los cambios que pasen de lo incluido en tu plan se cobran a <strong>$500 por hora + IVA</strong>. Antes de empezar te digo cuántas horas lleva, para que apruebes el costo.</p>
         </details>
         <!-- FAQ-OBJECIONES:FIN -->
       </div>
@@ -493,9 +493,9 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <script src="hero-particles.js?v=3" defer></script>
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
   <script src="visual-fx.js?v=10"></script>
-  <script src="cotizador.js?v=1"></script>
+  <script src="cotizador.js?v=2"></script>
   <script src="wa-demo.js?v=2" defer></script>
   <script>
     (function () {
@@ -532,7 +532,8 @@
                 </div>
                 <div class="tier-alt">
                   Costo inicial: <strong>$${fmt(p0.setupFee)}</strong> + IVA
-                  <span>La mensualidad empieza cuando ya funciona</span>
+                  <span>Mitad al arrancar, mitad cuando ya funciona</span>
+                  <span>Hasta ${info.soporte} de soporte al mes</span>
                 </div>
                 <ul class="tier-systems" aria-label="Sistemas con este precio">
                   ${list.map((p) => `<li><button type="button" onclick="window.openVfxLightbox('${p.id}', 'live')">${TIER_SHORT_NAMES[p.id] || p.name.split('·')[0].trim()}</button></li>`).join('')}
