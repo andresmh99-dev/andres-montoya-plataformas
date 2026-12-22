@@ -59,7 +59,7 @@ export function generarPortadas({ ROOT, PLATFORMS, TIER_INFO, TIER_SHORT_NAMES }
     const L = { citas: `/sistemas-de-citas-y-agendas${q}`, com: `/sistemas-para-comercios-clubes-y-escuelas${q}`, emp: `/sistemas-para-empresas-y-logistica${q}`, cual: `/cual-me-conviene${q}`, priv: `/aviso-de-privacidad${q}` };
     const nav = '<nav aria-label="Menú principal"><a href="#sistemas-reales">Sistemas</a><a href="#precios">Precios</a><a href="#como-trabajamos">Cómo trabajo</a><a href="#preguntas">Preguntas</a></nav>';
     const foot = `<footer class="band"><div class="w foot"><p><strong>AM Kortex</strong>, sistemas web y automatización por Andrés Montoya Hernández<br>Morelia, Michoacán. Atención remota en todo México. Precios en MXN + IVA, con factura.</p><p><a href="${DEMO}">WhatsApp 443 143 3732</a><a href="mailto:andresmh99@gmail.com">andresmh99@gmail.com</a><a href="${L.citas}">Citas y agendas</a><a href="${L.com}">Comercios y clubes</a><a href="${L.emp}">Empresas y logística</a><a href="${L.priv}">Aviso de privacidad</a></p></div></footer>`;
-    const { fonts, css, body } = render({ tiers, FAQ, DEMO, WANT, L, steps, guar, note, nav, foot, quoter });
+    const { fonts, css, body, scripts = '' } = render({ tiers, FAQ, DEMO, WANT, L, steps, guar, note, nav, foot, quoter, P: PLATFORMS, wa });
     const desc = 'Citas, pedidos y cotizaciones que se atienden solos, con tu marca. Ya lo usan Nail Room, Fénix, Britania e InLog. Listo en 2 a 4 semanas, desde $790/mes + IVA más costo inicial. Demo gratis de 15 minutos.';
     fs.writeFileSync(path.join(ROOT, `${id}.html`), `<!DOCTYPE html>
 <!-- Generado por scripts/generar-paginas-giro.mjs (plantilla: scripts/portadas/${id}.mjs). No editar a mano. -->
@@ -78,7 +78,7 @@ export function generarPortadas({ ROOT, PLATFORMS, TIER_INFO, TIER_SHORT_NAMES }
 <meta property="og:url" content="https://amkortex.com/${id}" />
 <meta property="og:title" content="Que ningún cliente se te escape | AM Kortex" />
 <meta property="og:description" content="${desc}" />
-<meta property="og:image" content="https://amkortex.com/assets/og-${id}.jpg?v=1" />
+<meta property="og:image" content="https://amkortex.com/assets/og-${id}.jpg?v=2" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -95,7 +95,7 @@ ${css}
 </head>
 <body data-executive-mode="true">
 ${body}
-${SCRIPTS}</body>
+${SCRIPTS}${scripts}</body>
 </html>
 `);
     console.log(`✓ ${id}.html`);
