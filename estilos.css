@@ -1,0 +1,96 @@
+/* Estilos calle y agenda para las páginas internas. Los activa estilo.js con html[data-estilo]. */
+html[data-estilo] {
+  color-scheme: light;
+  --color-paper: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-nav: #ffffff;
+  --color-surface-amber: #fff3d1;
+  --color-surface-red: #fde8e6;
+  --color-ink-amber: #6b4700;
+  --color-ink-red: #a3271c;
+  --color-line-amber: #e3bf62;
+  --color-spotlight: transparent;
+  --color-spotlight-edge: transparent;
+}
+html[data-estilo='calle'] {
+  --color-surface-well: #faf5f8;
+  --color-surface-emerald: #d5e2f8;
+  --color-ink: #2b1b2e;
+  --color-ink-muted: #5f4f62;
+  --color-ink-dim: #6d5d70;
+  --color-ink-emerald: #a81d4e;
+  --color-accent: #c4265d;
+  --color-accent-hover: #a11a49;
+  --color-accent-ink: #ffffff;
+  --color-amber: #f3b02c;
+  --color-line: #2b1b2e;
+  --color-line-strong: #2b1b2e;
+  --color-shadow: transparent;
+  --font-display: Gabarito, sans-serif;
+  --font-sans: Figtree, sans-serif;
+  --font-mono: Figtree, sans-serif;
+}
+html[data-estilo='agenda'] {
+  --color-surface-well: #f5f7fc;
+  --color-surface-emerald: #edf1fb;
+  --color-ink: #1c2230;
+  --color-ink-muted: #565e6e;
+  --color-ink-dim: #626b7c;
+  --color-ink-emerald: #1d3f9e;
+  --color-accent: #1d3f9e;
+  --color-accent-hover: #142e78;
+  --color-accent-ink: #ffffff;
+  --color-amber: #c99700;
+  --color-line: #d3d9e6;
+  --color-line-strong: #8d99b3;
+  --color-shadow: rgba(29, 45, 95, 0.16);
+  --font-display: Besley, Georgia, serif;
+  --font-sans: 'Libre Franklin', sans-serif;
+  --font-mono: 'Libre Franklin', sans-serif;
+  --radius-md: 5px;
+  --radius-lg: 6px;
+}
+html[data-estilo] .brand-square,
+html[data-estilo] .brand-role { display: none; }
+html[data-estilo] .brand-name { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; }
+html[data-estilo] .b2b-nav-links { background: none; border-color: transparent; }
+html[data-estilo] .b2b-nav-link { font-family: var(--font-sans); }
+html[data-estilo] .b2b-nav-link:hover { background: var(--color-surface-emerald); }
+
+/* La calle: contornos gruesos y botones de letrero */
+html[data-estilo='calle'] .b2b-nav { border-bottom-width: 3px; }
+html[data-estilo='calle'] .btn { border: 3px solid var(--color-ink); font-family: var(--font-display); font-weight: 700; }
+html[data-estilo='calle'] .btn-secondary:hover { background: #ffd569; color: var(--color-ink); }
+html[data-estilo='calle'] .giro-system,
+html[data-estilo='calle'] .tier-card,
+html[data-estilo='calle'] .faq-row,
+html[data-estilo='calle'] .quiz-card { border-width: 3px; }
+html[data-estilo='calle'] .giro-cta-band { background: #ffd569; border-block: 3px solid var(--color-ink); }
+html[data-estilo='calle'] .giro-cta-band p,
+html[data-estilo='calle'] .giro-cta-band a:not(.btn) { color: var(--color-ink); }
+
+html[data-estilo='calle'] .quiz-progress span:not(.is-on) { background: #e6dce4; }
+
+/* La agenda: cierre en tinta azul */
+html[data-estilo='agenda'] * { font-variant-numeric: normal !important; } /* el cero tabular de Besley sale delgado */
+html[data-estilo='agenda'] .btn-secondary { color: var(--color-accent); border-color: var(--color-accent); }
+html[data-estilo='agenda'] .giro-cta-band { background: #edf1fb; }
+
+/* Aviso de privacidad (tiene sus propias variables) */
+html[data-estilo] {
+  --bg-void: #ffffff;
+  --bg-card: #ffffff;
+  --neon-cyan: var(--color-accent);
+  --neon-emerald: var(--color-accent);
+  --text-white: var(--color-ink);
+  --text-light: var(--color-ink-muted);
+  --text-dim: var(--color-ink-dim);
+  --border-glass: var(--color-line);
+}
+html[data-estilo] body.aviso { background: #ffffff; font-family: var(--font-sans); }
+html[data-estilo] body.aviso h1,
+html[data-estilo] body.aviso h2 { font-family: var(--font-display); }
+html[data-estilo] body.aviso .card { box-shadow: none; }
+html[data-estilo] body.aviso .back-btn,
+html[data-estilo] body.aviso .badge { background: var(--color-surface-emerald); border-color: var(--color-line-strong); }

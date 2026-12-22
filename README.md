@@ -31,6 +31,9 @@ Página personal y catálogo comercial interactivo diseñado para presentar y ve
 | Archivo | Qué es |
 |---|---|
 | `index.html` | Portada: sistemas reales, demo de WhatsApp, precios con cotizador en PDF, cómo trabajo y preguntas |
+| `calle.html`, `agenda.html` | Portadas alternas con fondo blanco (`/calle` y `/agenda`) para mandar por enlace según el cliente. Las genera el mismo script desde `scripts/portadas/`; toman precios y preguntas de `app.js` e `index.html` |
+| `estilo.js`, `estilos.css` | Conservan el estilo de la portada de entrada en las páginas internas (también con `?estilo=calle` o `?estilo=agenda`) |
+| `cotizador.js` | Cotizador en PDF que usan las 3 portadas |
 | `app.js` | Datos de los 8 sistemas (precios, textos, enlaces, nombres de cada precio) y generador del PDF de propuesta |
 | `visual-fx.js` | Capturas de pantalla, textos cortos y visor en vivo de cada sistema |
 | `site.css` | Estilos compartidos por todas las páginas |
