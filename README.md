@@ -32,7 +32,11 @@ Página personal y catálogo comercial interactivo diseñado para presentar y ve
 |---|---|
 | `index.html` | Portada: sistemas reales, demo de WhatsApp, precios con cotizador en PDF, cómo trabajo y preguntas |
 | `calle.html`, `agenda.html` | Portadas alternas con fondo blanco (`/calle` y `/agenda`) para mandar por enlace según el cliente. Las genera el mismo script desde `scripts/portadas/`; toman precios y preguntas de `app.js` e `index.html` |
-| `calle.js` | Movimiento de `/calle`: día y noche, ficha de cada negocio, chat y nombre del cliente en la fachada (`/calle?negocio=Estética+Lupita`, con `&giro=barberia` si se quiere elegir el local). El dibujo está en `scripts/portadas/calle-dibujo.mjs` y los textos de cada ficha en `scripts/portadas/calle.mjs` |
+| `calle.js` | Movimiento de `/calle`: día y noche, ficha de cada negocio, ejemplo de noche según el giro y nombre del cliente en la fachada (`/calle?negocio=Estética+Lupita`, con `&giro=barberia` si se quiere elegir el local). Con nombre o giro muestra primero su precio y su ejemplo; en el celular lo demás queda detrás de un botón. El dibujo está en `scripts/portadas/calle-dibujo.mjs`, los textos de cada ficha en `calle.mjs` y las conversaciones en `calle-demos.mjs` |
+| `giros.js` | Reglas del nombre y del giro que se adivina. Las comparten `calle.js`, `/enlaces` y el Worker |
+| `enlaces.html`, `enlaces.js` | Herramienta interna en `/enlaces` (sin ligar y con noindex): arma el enlace con nombre, el mensaje de WhatsApp y la vista previa |
+| `worker/` | Worker que atiende solo `/calle` y `/og/calle.png`: pone el nombre en la vista previa de WhatsApp. Si falla, responde la página y la imagen de siempre |
+| `assets/og/`, `worker/letras.js` | Piezas de esa imagen. Las genera `node scripts/og-calle.mjs` (necesita Playwright); correrlo si cambia el dibujo de la calle |
 | `estilo.js`, `estilos.css` | Conservan el estilo de la portada de entrada en las páginas internas (también con `?estilo=calle` o `?estilo=agenda`) |
 | `cotizador.js` | Cotizador en PDF que usan las 3 portadas |
 | `app.js` | Datos de los 8 sistemas (precios, textos, enlaces, nombres de cada precio) y generador del PDF de propuesta |
