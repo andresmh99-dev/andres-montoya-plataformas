@@ -60,7 +60,7 @@ export const r3dMain = ({ waLink, esc }) => `  <main>
       <div class="container">
         <div class="section-header-split">
           <h2 class="section-h2">La misma casa, con y sin la ampliación</h2>
-          <p class="section-desc">Proyecto de una casa en Morelia. Mueve la barra para comparar el plano original con la propuesta: gimnasio, terraza y jardín.</p>
+          <p class="section-desc">Es el proyecto de mi propia casa en Morelia. Mueve la barra para comparar el plano original con la propuesta: gimnasio, terraza y jardín.</p>
         </div>
         <figure class="r3-comp" id="r3Comp">
           <img src="assets/recorridos/antes.webp" width="1600" height="900" alt="Vista aérea de la casa según el plano original" />
@@ -137,8 +137,8 @@ export const TOUR = {
   group: 'ninguno',
   file: 'recorrido-360.html',
   label: 'Recorrido 360° de una casa',
-  title: 'Recorre esta casa en 360° | AM Kortex',
-  description: 'Entra a una casa en Morelia desde tu celular: 23 vistas de la calle a la azotea, hechas a partir de un plano.',
+  title: 'Recorrido 360° de una casa en Morelia, hecho desde el plano | AM Kortex',
+  description: 'Así estoy planeando mi propia casa en Morelia: 23 vistas en 360°, de la calle a la azotea, hechas a partir del plano. Recórrela desde tu celular.',
   h1: '',
   lede: '',
   wa: 'Hola Andrés, recorrí la casa en 360° de AM Kortex y quiero algo así para mi proyecto.'
@@ -196,8 +196,8 @@ export const tourMain = ({ waLink, esc }) => `  <main>
         <nav class="giro-crumbs" aria-label="Estás en">
           <a href="./">Inicio</a><span aria-hidden="true">›</span><a href="/renders-y-recorridos-360">${esc(R3D.label)}</a><span aria-hidden="true">›</span><span>Recorrido</span>
         </nav>
-        <h1 class="hero-h1">Recorre esta casa en 360°</h1>
-        <p class="hero-lede">Todo lo que ves salió de un plano. Arrastra para mirar alrededor y toca los puntos para cambiar de cuarto.</p>
+        <h1 class="hero-h1">Recorre mi casa antes de que exista</h1>
+        <p class="hero-lede">Así estoy planeando mi propia casa en Morelia: todo lo que ves salió del plano. Arrastra para mirar alrededor y toca los puntos para cambiar de cuarto.</p>
       </div>
     </section>
 
@@ -231,7 +231,7 @@ export const tourMain = ({ waLink, esc }) => `  <main>
           </div>
         </div>
       </div>
-      <p class="t3-ayuda">Son imágenes 3D de una propuesta para una casa en Morelia, no fotos. El croquis es solo para ubicarte: no es un plano de obra.</p>
+      <p class="t3-ayuda">Son imágenes 3D de un proyecto propio, no fotos. El croquis es solo para ubicarte: no es un plano de obra.</p>
       <noscript><p class="t3-ayuda">Para abrir el recorrido, activa JavaScript en tu navegador.</p></noscript>
     </div>
 

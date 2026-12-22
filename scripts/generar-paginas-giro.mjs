@@ -575,10 +575,9 @@ function r3dPage(cfg, main) {
     .replace('<span>Agendar demo</span>', '<span>Cotizar mi plano</span>');
 }
 
-// El recorrido no se ofrece a Google: es una casa particular. Se llega por enlace.
+// El recorrido lleva su propia imagen para cuando se comparte
 function tourPage() {
   return r3dPage(TOUR, tourMain)
-    .replace('content="index, follow"', 'content="noindex"')
     .replace(/assets\/og-image\.jpg\?v=\d+/g, 'assets/og-recorrido.jpg?v=1');
 }
 
