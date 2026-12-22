@@ -8,6 +8,7 @@
  * Uso (desde la raíz del repo):  node scripts/generar-paginas-giro.mjs
  * Vuelve a correrlo cada vez que cambien precios, textos o sistemas del catálogo.
  */
+import { generarPortadas } from './portadas/base.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -225,6 +226,8 @@ function page(g, list, all, idx) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css?v=11" />
+  <link rel="stylesheet" href="estilos.css?v=1" />
+  <script src="estilo.js?v=1"></script>
   <script src="analytics.js?v=1" defer></script>
 </head>
 <body>
@@ -571,3 +574,6 @@ for (const g of GIROS) {
 }
 fs.writeFileSync(path.join(ROOT, TOOLS.file), toolsPage());
 console.log(`✓ ${TOOLS.file}`);
+
+// Portadas alternas /calle y /agenda
+generarPortadas({ ROOT, PLATFORMS: all, TIER_INFO: idx.TIER_INFO, TIER_SHORT_NAMES: idx.TIER_SHORT_NAMES });
