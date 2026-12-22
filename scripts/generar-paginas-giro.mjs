@@ -9,6 +9,7 @@
  * Vuelve a correrlo cada vez que cambien precios, textos o sistemas del catálogo.
  */
 import { generarPortadas } from './portadas/base.mjs';
+import { R3D, r3dMain, r3dTeaser } from './recorridos.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -228,7 +229,7 @@ function page(g, list, all, idx) {
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css?v=12" />
   <link rel="stylesheet" href="estilos.css?v=1" />
-  <script src="estilo.js?v=1"></script>
+  <script src="estilo.js?v=2"></script>
   <script src="analytics.js?v=1" defer></script>
 </head>
 <body>
@@ -283,6 +284,7 @@ function page(g, list, all, idx) {
       </div>
     </section>
 
+    ${g.group === 'empresas' ? r3dTeaser() : ''}
     <section class="pricing-band" id="precios">
       <div class="container">
         <div class="section-header-split">
@@ -357,6 +359,7 @@ function page(g, list, all, idx) {
       </div>
       <nav class="footer-giros" aria-label="Soluciones por giro">
         ${GIROS.map((o) => `<a href="${cleanHref(o.file)}"${o.file === g.file ? ' aria-current="page"' : ''}>${esc(o.label)}</a>`).join('\n        ')}
+        <a href="/renders-y-recorridos-360"${g.file === R3D.file ? ' aria-current="page"' : ''}>${esc(R3D.label)}</a>
       </nav>
     </div>
   </footer>
@@ -563,6 +566,15 @@ function toolsPage() {
     );
 }
 
+function r3dPage() {
+  return page(R3D, [], all, idx)
+    .replace(/  <main>[\s\S]*<\/main>/, () => r3dMain({ waLink, esc }))
+    .replace(/<a href="#sistemas" class="b2b-nav-link">/, '<a href="./#sistemas-reales" class="b2b-nav-link">')
+    .replace(/<a href="#precios" class="b2b-nav-link">/, '<a href="./#precios" class="b2b-nav-link">')
+    .replace(/<a href="#preguntas" class="b2b-nav-link">/, '<a href="./#preguntas" class="b2b-nav-link">')
+    .replace('<span>Agendar demo</span>', '<span>Cotizar mi plano</span>');
+}
+
 // ---------------------------------------------------------------- main
 const win = loadPlatforms();
 const all = win.PLATFORMS;
@@ -575,6 +587,18 @@ for (const g of GIROS) {
 }
 fs.writeFileSync(path.join(ROOT, TOOLS.file), toolsPage());
 console.log(`✓ ${TOOLS.file}`);
+
+fs.writeFileSync(path.join(ROOT, R3D.file), r3dPage());
+console.log(`✓ ${R3D.file}`);
+
+// Aviso de renders en la portada principal
+{
+  const file = path.join(ROOT, 'index.html');
+  const html = fs.readFileSync(file, 'utf8');
+  const re = /(<!-- RENDERS:INICIO[^>]*-->)[\s\S]*?(<!-- RENDERS:FIN -->)/;
+  if (!re.test(html)) throw new Error('No encontré el bloque RENDERS en index.html');
+  fs.writeFileSync(file, html.replace(re, (_, a, b) => `${a}\n  ${r3dTeaser()}\n  ${b}`));
+}
 
 // Portadas alternas /calle y /agenda
 generarPortadas({ ROOT, PLATFORMS: all, TIER_INFO: idx.TIER_INFO, TIER_SHORT_NAMES: idx.TIER_SHORT_NAMES });

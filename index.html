@@ -57,7 +57,7 @@
   }
   </script>
 
-  <script src="estilo.js?v=1"></script>
+  <script src="estilo.js?v=2"></script>
   <script src="analytics.js?v=1" defer></script>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1522'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2310b981' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23edf3f8' font-family='sans-serif' font-weight='800' font-size='25'%3EAM%3C/text%3E%3C/svg%3E" />
@@ -196,7 +196,7 @@
           <span class="proof-desc">los clientes de InLog ven dónde va su carga sin tener que llamar</span>
         </div>
       </div>
-      <p class="giro-links">Ver todos los sistemas: <a href="/sistemas-de-citas-y-agendas">Citas y agendas</a> · <a href="/sistemas-para-comercios-clubes-y-escuelas">Comercios y clubes</a> · <a href="/sistemas-para-empresas-y-logistica">Empresas y logística</a></p>
+      <p class="giro-links">Ver todos los sistemas: <a href="/sistemas-de-citas-y-agendas">Citas y agendas</a> · <a href="/sistemas-para-comercios-clubes-y-escuelas">Comercios y clubes</a> · <a href="/sistemas-para-empresas-y-logistica">Empresas y logística</a> · <a href="/renders-y-recorridos-360">Renders y recorridos 360°</a></p>
     </div>
   </section>
 
@@ -341,6 +341,23 @@
     </div>
   </section>
 
+  <!-- RENDERS:INICIO (lo escribe scripts/generar-paginas-giro.mjs; se edita en scripts/recorridos.mjs) -->
+  <section class="process-band r3-teaser" id="renders-360" style="border-top:1px solid var(--color-line);">
+    <style>.r3-teaser .r3-in{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}.r3-teaser img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--color-line)}.r3-teaser p{margin:14px 0 24px;color:var(--color-ink-muted);max-width:52ch}@media(max-width:860px){.r3-teaser .r3-in{grid-template-columns:1fr}}</style>
+    <div class="container r3-in">
+      <img src="assets/recorridos/despues.webp" width="1600" height="900" loading="lazy" alt="Render 3D de una casa en Morelia con terraza, gimnasio y jardín" />
+      <div>
+        <h2 class="section-h2">¿Vas a construir o a remodelar?</h2>
+        <p>También convierto planos en renders 3D y en recorridos 360°, para que veas tu casa, local o consultorio antes de empezar la obra.</p>
+        <div class="hero-cta-group">
+          <a href="/renders-y-recorridos-360" class="btn btn-primary">Ver renders y recorridos</a>
+          <a href="https://andresmh99-dev.github.io/FUTURACASA/#recorrido-360" target="_blank" rel="noopener" class="btn btn-secondary">Recorrer una casa en 360°</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- RENDERS:FIN -->
+
   <!-- PREGUNTAS FRECUENTES -->
   <section class="process-band kx-faq-band" id="preguntas">
     <div class="container">
@@ -482,6 +499,7 @@
         <a href="/sistemas-de-citas-y-agendas">Citas y agendas</a>
         <a href="/sistemas-para-comercios-clubes-y-escuelas">Comercios y clubes</a>
         <a href="/sistemas-para-empresas-y-logistica">Empresas y logística</a>
+        <a href="/renders-y-recorridos-360">Renders y recorridos 360°</a>
       </nav>
     </div>
   </footer>
