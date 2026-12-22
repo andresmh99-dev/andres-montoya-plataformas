@@ -4,6 +4,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "andres-montoya-plataformas",
   "compatibility_date": "2026-11-23",
+  // Pone el nombre del cliente en la vista previa de /calle?negocio=... (ver worker/index.js).
+  "main": "worker/index.js",
   "observability": {
     "enabled": true
   },
@@ -11,7 +13,10 @@
     // Se publica la raíz del repo; .assetsignore excluye los archivos internos.
     "directory": ".",
     // Las direcciones que no existen muestran 404.html (con estado 404) en lugar de una página vacía.
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    // Solo estas direcciones pasan por el Worker; las demás se sirven directo como archivos.
+    "run_worker_first": ["/calle", "/og/*"]
   },
   // Vistas previas por rama: cada PR se publica en una dirección de prueba antes de llegar a main.
   // Sin este bloque falla el comando "wrangler preview" que Cloudflare corre en las ramas.
