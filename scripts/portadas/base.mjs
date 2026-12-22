@@ -71,9 +71,9 @@ export function generarPortadas({ ROOT, PLATFORMS, TIER_INFO, TIER_SHORT_NAMES }
     const DEMO = wa('Hola Andrés, vi AM Kortex y quiero agendar una demo de 15 minutos.', `portada · diseño ${id}`);
     const WANT = wa('Hola Andrés, vi la demo de WhatsApp y quiero algo así para mi negocio.', `demo de WhatsApp · diseño ${id}`);
     const q = `?estilo=${id}`;
-    const L = { citas: `/sistemas-de-citas-y-agendas${q}`, com: `/sistemas-para-comercios-clubes-y-escuelas${q}`, emp: `/sistemas-para-empresas-y-logistica${q}`, cual: `/cual-me-conviene${q}`, priv: `/aviso-de-privacidad${q}` };
+    const L = { citas: `/sistemas-de-citas-y-agendas${q}`, com: `/sistemas-para-comercios-clubes-y-escuelas${q}`, emp: `/sistemas-para-empresas-y-logistica${q}`, r3d: `/renders-y-recorridos-360${q}`, cual: `/cual-me-conviene${q}`, priv: `/aviso-de-privacidad${q}` };
     const nav = '<nav aria-label="Menú principal"><a href="#sistemas-reales">Sistemas</a><a href="#precios">Precios</a><a href="#como-trabajamos">Cómo trabajo</a><a href="#preguntas">Preguntas</a></nav>';
-    const foot = `<footer class="band"><div class="w foot"><p><strong>AM Kortex</strong>, sistemas web y automatización por Andrés Montoya Hernández<br>Morelia, Michoacán. Atención remota en todo México. Precios en MXN + IVA, con factura.</p><p><a href="${DEMO}">WhatsApp 443 143 3732</a><a href="mailto:andresmh99@gmail.com">andresmh99@gmail.com</a><a href="${L.citas}">Citas y agendas</a><a href="${L.com}">Comercios y clubes</a><a href="${L.emp}">Empresas y logística</a><a href="${L.priv}">Aviso de privacidad</a></p></div></footer>`;
+    const foot = `<footer class="band"><div class="w foot"><p><strong>AM Kortex</strong>, sistemas web y automatización por Andrés Montoya Hernández<br>Morelia, Michoacán. Atención remota en todo México. Precios en MXN + IVA, con factura.</p><p><a href="${DEMO}">WhatsApp 443 143 3732</a><a href="mailto:andresmh99@gmail.com">andresmh99@gmail.com</a><a href="${L.citas}">Citas y agendas</a><a href="${L.com}">Comercios y clubes</a><a href="${L.emp}">Empresas y logística</a><a href="${L.r3d}">Renders y recorridos 360°</a><a href="${L.priv}">Aviso de privacidad</a></p></div></footer>`;
     const { fonts, css, body, scripts = '' } = render({ tiers, FAQ, DEMO, WANT, L, steps, guar, note, nav, foot, quoter, SUENA, P: PLATFORMS, wa });
     const { titulo, desc } = META[id]({ min: tiers[0].m, agenda: tiers[1].m, bot: tiers[2].m });
     fs.writeFileSync(path.join(ROOT, `${id}.html`), `<!DOCTYPE html>
@@ -101,7 +101,7 @@ ${icon}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?${fonts}&display=swap" rel="stylesheet" />
-<script src="estilo.js?v=1"></script>
+<script src="estilo.js?v=2"></script>
 <script src="analytics.js?v=1" defer></script>
 <style>
 ${base}

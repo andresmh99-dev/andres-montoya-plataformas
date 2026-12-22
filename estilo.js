@@ -47,7 +47,7 @@
     if (href.charAt(0) === '#' || a.origin !== location.origin) return;
     if (a.pathname === '/' || a.pathname === '/index.html') {
       a.href = '/' + estilo + a.search + a.hash;
-    } else if (/^\/(sistemas-|cual-me-conviene|aviso-de-privacidad)/.test(a.pathname) && a.search.indexOf('estilo=') < 0) {
+    } else if (/^\/(sistemas-|renders-|cual-me-conviene|aviso-de-privacidad)/.test(a.pathname) && a.search.indexOf('estilo=') < 0) {
       a.href = a.pathname + '?estilo=' + estilo + a.hash;
     }
   }
