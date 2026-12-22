@@ -11,7 +11,7 @@ const n = (x) => x.toLocaleString('es-MX');
 const wa = (t, d) => 'https://wa.me/524431433732?text=' + encodeURIComponent(`${t}\n\n[Desde: ${d}]`);
 
 const steps=[['Platicamos 15 minutos','Me cuentas qué te está quitando tiempo o clientes, te muestro el sistema en vivo y vemos juntos si te conviene. Gratis y sin compromiso.'],['Lo adapto a tu negocio','Pongo tu logotipo, colores, servicios, precios y horarios, y lo conecto a tu propio dominio .com o .mx.'],['Te lo entrego funcionando','Lo dejo listo en celular y computadora, capacito a tu equipo y me quedo a un WhatsApp de distancia.']];
-const guar=[['Todo por escrito','Antes de empezar recibes una propuesta en PDF con funciones, fecha de entrega y precio fijo.'],['La mensualidad empieza cuando lo ves funcionando','Con el costo inicial arranco tu proyecto. La primera mensualidad se cobra hasta que tu sistema ya está operando con tu marca.'],['Me tienes a mí','Te atiendo yo, Andrés Montoya, de principio a fin: sin vendedores ni intermediarios.']];
+const guar=[['Todo por escrito','Antes de empezar recibes una propuesta en PDF con funciones, fecha de entrega y precio fijo.'],['Lo demás lo pagas cuando lo ves funcionando','Arrancas con la mitad del costo inicial. La otra mitad y la primera mensualidad se cobran hasta que tu sistema ya está operando con tu marca.'],['Me tienes a mí','Te atiendo yo, Andrés Montoya, de principio a fin: sin vendedores ni intermediarios.']];
 // Problemas de todos los días y lo que ya hace un sistema para cada uno (ver PLATFORMS en app.js)
 const SUENA = [
   ['Contestas en la noche y ya se fue con otro', 'El asistente responde al momento, también notas de voz, y aparta la cita.'],
@@ -21,7 +21,7 @@ const SUENA = [
   ['La aplicación de comida se queda con parte de tu venta', 'Tu propio menú, con pedidos directo a tu WhatsApp y sin comisión por pedido.'],
   ['Todo el día te preguntan dónde va su carga', 'Un enlace donde tu cliente ve su embarque sin llamarte.']
 ];
-const note='<strong>Todos incluyen</strong> servidor, base de datos, respaldos, dominio .com, capacitación y soporte de hasta 2 h/mes (horas adicionales a $500 + IVA). Precios en MXN + IVA, con factura. Plazo mínimo de 12 meses.';
+const note='<strong>Todos incluyen</strong> servidor, base de datos, respaldos, dominio .com, capacitación y soporte cada mes (horas adicionales a $500 + IVA). Precios en MXN + IVA, con factura. Plazo mínimo de 6 meses. <strong>Si pagas el año por adelantado, pagas 10 meses y recibes 12.</strong>';
 const base=`:root{color-scheme:light}*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased}h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}img{display:block;width:100%;height:auto}
 h1,h2,h3{text-wrap:balance;line-height:1.08}p{text-wrap:pretty}a{color:inherit}
@@ -41,7 +41,7 @@ const quoter = `<details class="cot" id="cotizador-holo"><summary>Llévate tu co
 <div class="cot-res"><h3 id="holoQuoteTitle"></h3><a id="holoQuoteDomain" href="#" target="_blank" rel="noopener"></a><p id="holoQuoteModeLabel"></p><p id="holoQuotePrice" class="num"></p><p id="holoQuoteSub"></p>
 <button type="button" id="holoWaBtn" class="btn p">Mandar por WhatsApp</button><button type="button" id="holoPdfBtn" class="btn s">Descargar propuesta en PDF</button><a id="holoMailBtn" href="mailto:andresmh99@gmail.com">Prefiero que me escriban por correo</a></div></div></details>`;
 
-const SCRIPTS = '<script src="app.js?v=13"></script>\n<script src="cotizador.js?v=1"></script>\n';
+const SCRIPTS = '<script src="app.js?v=14"></script>\n<script src="cotizador.js?v=2"></script>\n';
 
 // Lo que se ve en la pestaña y al compartir el enlace; el título es el mismo de la imagen og-*.jpg
 const META = {

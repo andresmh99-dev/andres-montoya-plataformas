@@ -69,8 +69,8 @@ const PLATFORMS = [
     category: 'empresas',
     sectorLabel: 'Empresas de Transporte, Logística y Distribución',
     statusLabel: 'Funcionando hoy · Morelia y Laredo TX',
-    setupFee: 15000,
-    monthlyFee: 3600,
+    setupFee: 18000,
+    monthlyFee: 4900,
     codeReadyPct: 82,
     timeEstimate: '3 a 5 semanas',
     tagline:
@@ -291,8 +291,8 @@ const PLATFORMS = [
     category: 'empresas',
     sectorLabel: 'Comercializadoras, Logística y Empresas que Cotizan Servicios',
     statusLabel: 'Funcionando hoy · Cotizaciones 24/7',
-    setupFee: 15000,
-    monthlyFee: 3600,
+    setupFee: 18000,
+    monthlyFee: 4900,
     codeReadyPct: 80,
     timeEstimate: '3 a 4 semanas',
     tagline:
@@ -385,13 +385,18 @@ const GROUP_MAP = {
 
 // Un nombre por cada mensualidad distinta, de menor a mayor
 const TIER_INFO = [
-  { name: 'Página con menú o cotizador', fit: 'Restaurantes y empresas que quieren recibir pedidos o cotizar desde su propia página.' },
-  { name: 'Consultorio independiente', fit: 'Psicólogos, médicos y terapeutas que atienden solos: agenda, expediente y recordatorios.' },
-  { name: 'Salones, spas, clínicas y clubes', fit: 'Negocios con recepción o varias personas: citas, reservas y un usuario para cada quien.' },
-  { name: 'Logística y empresas', fit: 'Embarques, cobranza y cotizador para empresas que venden a otras empresas.' }
+  { name: 'Página con menú o cotizador', fit: 'Restaurantes y empresas que quieren recibir pedidos o cotizar desde su propia página.', soporte: '30 minutos' },
+  { name: 'Consultorio independiente', fit: 'Psicólogos, médicos y terapeutas que atienden solos: agenda, expediente y recordatorios.', soporte: '1 hora' },
+  { name: 'Salones, spas, clínicas y clubes', fit: 'Negocios con recepción o varias personas: citas, reservas y un usuario para cada quien.', soporte: '2 horas' },
+  { name: 'Logística y empresas', fit: 'Embarques, cobranza y cotizador para empresas que venden a otras empresas.', soporte: '3 horas' }
 ];
 
 const TIER_SHORT_NAMES = { 'control-ops': 'InLog Operaciones', 'inlog-quoter': 'InLog Cotizador' };
+
+// Cada sistema lleva el soporte mensual de su precio
+[...new Set(PLATFORMS.map((p) => p.monthlyFee))].sort((a, b) => a - b).forEach((fee, i) => {
+  PLATFORMS.filter((p) => p.monthlyFee === fee).forEach((p) => { p.soporte = TIER_INFO[i].soporte; });
+});
 
 window.GROUP_MAP = GROUP_MAP;
 window.TIER_INFO = TIER_INFO;
@@ -540,7 +545,7 @@ function generateProposalPdf() {
 
   y += 6;
   doc.setFillColor(13, 16, 24);
-  doc.roundedRect(15, y, 180, 55, 3, 3, 'F');
+  doc.roundedRect(15, y, 180, 66, 3, 3, 'F');
 
   doc.setTextColor(6, 182, 212);
   doc.setFont('helvetica', 'bold');
@@ -559,27 +564,29 @@ function generateProposalPdf() {
   doc.setFontSize(8.2);
   doc.setFont('helvetica', 'normal');
   doc.text(
-    '• El costo inicial cubre la adaptación a tu marca, configuración y puesta en marcha. Se paga al arrancar el proyecto.',
+    '• El costo inicial cubre la adaptación a tu marca, configuración y puesta en marcha. Pagas la mitad al arrancar',
     22,
     y + 32.5
   );
+  doc.text('  y la otra mitad cuando ya lo ves funcionando.', 22, y + 37);
   doc.text(
-    '• La primera mensualidad se cobra cuando tu sistema ya está funcionando. Plazo mínimo de 12 meses.',
+    '• La primera mensualidad se cobra cuando tu sistema ya está funcionando. Plazo mínimo de 6 meses.',
     22,
-    y + 38
+    y + 43
   );
+  doc.text('• Pago anual opcional: si pagas el año por adelantado, pagas 10 meses y recibes 12.', 22, y + 48.5);
   doc.text(
     '• La mensualidad incluye servidor, base de datos, respaldos, dominio .com y soporte directo con ajustes',
     22,
-    y + 44.5
+    y + 54
   );
   doc.text(
-    '  y mejoras de hasta 2 horas al mes (horas adicionales: $500/hora + IVA).',
+    `  y mejoras de hasta ${basePlatform.soporte} al mes (horas adicionales: $500/hora + IVA).`,
     22,
-    y + 50
+    y + 58.5
   );
 
-  y += 65;
+  y += 76;
   doc.setTextColor(71, 85, 105);
   doc.setFontSize(9.5);
   doc.text(

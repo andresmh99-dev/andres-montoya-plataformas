@@ -166,7 +166,8 @@ function tierCards(list, allPlatforms, TIER_INFO, names) {
             </div>
             <div class="tier-alt">
               Costo inicial: <strong>$${fmt(p0.setupFee)}</strong> + IVA
-              <span>La mensualidad empieza cuando ya funciona</span>
+              <span>Mitad al arrancar, mitad cuando ya funciona</span>
+              <span>Hasta ${esc(info.soporte)} de soporte al mes</span>
             </div>
             <ul class="tier-systems" aria-label="Sistemas con este precio en este giro">
               ${ps.map((p) => `<li><a href="#${esc(p.id)}" class="tier-system-link">${esc(shortName(p, names))}</a></li>`).join('\n              ')}
@@ -286,11 +287,11 @@ function page(g, list, all, idx) {
       <div class="container">
         <div class="section-header-split">
           <h2 class="section-h2">¿Cuánto cuesta?</h2>
-          <p class="section-desc">Un costo inicial para arrancar y una mensualidad fija, que empieza cuando tu sistema ya funciona.</p>
+          <p class="section-desc">Un costo inicial en dos partes: mitad al arrancar y mitad cuando ya lo ves funcionando. La mensualidad es fija y también empieza hasta entonces.</p>
         </div>
         <div class="tier-grid is-compact">${tierCards(list, all, TIER_INFO, TIER_SHORT_NAMES)}
         </div>
-        <p class="pricing-note">Precios en MXN + IVA, con factura. Costo inicial al arrancar; la mensualidad empieza cuando el sistema ya funciona. Plazo mínimo de 12 meses y soporte de hasta 2 h/mes (horas adicionales a $500 + IVA).</p>
+        <p class="pricing-note">Precios en MXN + IVA, con factura. Todos incluyen soporte cada mes (horas adicionales a $500 + IVA). Plazo mínimo de 6 meses. Si pagas el año por adelantado, pagas 10 meses y recibes 12.</p>
         <p class="giro-others"><a href="./#precios">Ver todos los precios →</a></p>
       </div>
     </section>
@@ -558,7 +559,7 @@ function toolsPage() {
     .replace(/<a href="#preguntas" class="b2b-nav-link">/, '<a href="./#preguntas" class="b2b-nav-link">')
     .replace('<body>', '<body data-executive-mode="true">')
     .replace(/  <script>\n    \/\/ WhatsApp flotante[\s\S]*?<\/script>\n/, () =>
-      ['app.js?v=13', 'visual-fx.js?v=10', 'quiz.js?v=2', 'calculadora.js?v=1'].map((s) => `  <script src="${s}" defer></script>\n`).join('')
+      ['app.js?v=14', 'visual-fx.js?v=10', 'quiz.js?v=3', 'calculadora.js?v=1'].map((s) => `  <script src="${s}" defer></script>\n`).join('')
     );
 }
 

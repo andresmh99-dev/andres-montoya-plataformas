@@ -135,7 +135,7 @@
             <p class="quiz-result-pitch">${p.shortPitch || p.tagline || ''}</p>
             <ul class="quiz-result-facts">
               <li><strong>$${fmt(p.monthlyFee)}/mes</strong> + IVA, todo incluido</li>
-              <li>Costo inicial de <strong>$${fmt(p.setupFee)}</strong> + IVA</li>
+              <li>Costo inicial de <strong>$${fmt(p.setupFee)}</strong> + IVA, en dos partes</li>
               <li>Listo en <strong>${p.timeEstimate}</strong>${p.inDevelopment ? ' · demo en desarrollo' : ''}</li>
             </ul>
           </div>
