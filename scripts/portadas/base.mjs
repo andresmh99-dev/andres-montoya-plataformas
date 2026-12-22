@@ -101,7 +101,7 @@ ${icon}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?${fonts}&display=swap" rel="stylesheet" />
-<script src="estilo.js?v=2"></script>
+<script src="estilo.js?v=3"></script>
 <script src="analytics.js?v=1" defer></script>
 <style>
 ${base}
