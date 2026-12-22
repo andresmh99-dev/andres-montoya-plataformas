@@ -2,17 +2,17 @@
 (function () {
   const $ = (id) => document.getElementById(id);
   const { nombre: recorta, adivina } = window.AMKGiros;
-  // Lo que cada giro vería resuelto. Solo cosas que el sistema de ese giro ya hace.
-  const QUE = {
-    estetica: 'se contestarían y agendarían solas las citas que te piden cuando ya cerraste',
-    barberia: 'se agendarían solos los cortes que te piden por WhatsApp mientras trabajas',
-    consultorio: 'tus pacientes pedirían su consulta en línea y recibirían su recordatorio, sin llamarte',
-    dentista: 'tus pacientes pedirían su cita en línea y recibirían su recordatorio, sin llamarte',
-    pizzeria: 'tus clientes verían tu menú con fotos y te pedirían directo por WhatsApp, sin comisión',
-    cafeteria: 'tus clientes verían tu menú con fotos y te pedirían directo por WhatsApp, sin comisión',
-    club: 'tus jugadores registrarían sus partidos y la tabla de posiciones se calcularía sola',
-    transportes: 'tus clientes verían dónde va su embarque sin tener que llamarte',
-    otro: 'se atenderían los clientes que te buscan cuando ya cerraste'
+  // Con qué problema del día a día empieza el mensaje de cada giro. Todos los resuelve ya el sistema de ese giro.
+  const GANCHO = {
+    estetica: 'Sé que con las manos ocupadas no siempre alcanzas a contestar, y esa clienta a veces se va con otra.',
+    barberia: 'Sé que es difícil contestar mensajes con la máquina en la mano, y ese cliente a veces se va con otro.',
+    consultorio: 'Sé que entre consulta y consulta queda poco tiempo para contestar mensajes y confirmar citas.',
+    dentista: 'Sé que una cita olvidada es una hora de sillón que ya no se recupera.',
+    pizzeria: 'Sé que en la hora fuerte nadie alcanza a contestar, y que las aplicaciones cobran comisión por cada pedido.',
+    cafeteria: 'Sé que en la hora fuerte nadie alcanza a contestar, y ahí se pueden ir pedidos.',
+    club: 'Sé que llevar marcadores, tablas y canchas a mano quita muchas horas.',
+    transportes: 'Sé que buena parte del día se va en contestar dónde va cada embarque.',
+    otro: 'Sé que uno solo no alcanza a atender, contestar y cobrar al mismo tiempo.'
   };
   const CLAVE = 'amk-enlaces';
   let aMano = false;
@@ -24,7 +24,7 @@
     if (!n || adivina(n) !== g) q.set('giro', g);
     return `https://amkortex.com/calle?${q}`;
   };
-  const texto = (n, g) => `Hola, soy Andrés Montoya, de Morelia. ${n ? `Le puse el nombre de ${n} a esta calle` : 'Hice esta calle'} para que veas cómo ${QUE[g]}:\n\n${liga(n, g)}\n\nSi te interesa, te lo enseño funcionando en 15 minutos. Es gratis y sin compromiso.`;
+  const texto = (n, g) => `Hola, soy Andrés Montoya, de Morelia. ${GANCHO[g]}\n\n${n ? `Le puse el nombre de ${n} a esta calle` : 'Hice esta calle'} para enseñarte cómo se puede resolver:\n\n${liga(n, g)}\n\nSi te interesa, lo platicamos 15 minutos, gratis. Y si veo que no te hace falta, te lo digo.`;
 
   let espera;
   function pinta() {
