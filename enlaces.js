@@ -33,7 +33,7 @@
     const g = $('giro').value, u = liga(n, g);
     $('nota').textContent = n && !aMano ? (g === 'otro' ? '(no lo adiviné: elígelo tú)' : '(lo adiviné por el nombre)') : '';
     $('mensaje').value = texto(n, g);
-    $('tit').textContent = n ? `${n} ya cerró. Sus clientes siguen escribiendo.` : 'Que ningún cliente se te escape | AM Kortex';
+    $('tit').textContent = n ? `${n} ya cerró. Sus clientes siguen escribiendo.` : 'Mientras atiendes a un cliente, otro se te va | AM Kortex';
     $('enlace').textContent = $('enlace').href = u;
     // "Ver la página" abre este mismo sitio, para poder probarla antes de publicar
     $('abrir').href = u.replace('https://amkortex.com', '');

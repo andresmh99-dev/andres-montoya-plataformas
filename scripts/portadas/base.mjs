@@ -1,5 +1,5 @@
 /**
- * Portadas alternas /calle y /agenda: mismos textos, precios y preguntas que index.html,
+ * Portadas alternas /calle y /agenda: mismos precios y preguntas que index.html,
  * con otro diseño. Las genera scripts/generar-paginas-giro.mjs; no editar calle.html ni agenda.html a mano.
  */
 import fs from 'node:fs';
@@ -12,6 +12,15 @@ const wa = (t, d) => 'https://wa.me/524431433732?text=' + encodeURIComponent(`${
 
 const steps=[['Platicamos 15 minutos','Me cuentas qué te está quitando tiempo o clientes, te muestro el sistema en vivo y vemos juntos si te conviene. Gratis y sin compromiso.'],['Lo adapto a tu negocio','Pongo tu logotipo, colores, servicios, precios y horarios, y lo conecto a tu propio dominio .com o .mx.'],['Te lo entrego funcionando','Lo dejo listo en celular y computadora, capacito a tu equipo y me quedo a un WhatsApp de distancia.']];
 const guar=[['Todo por escrito','Antes de empezar recibes una propuesta en PDF con funciones, fecha de entrega y precio fijo.'],['La mensualidad empieza cuando lo ves funcionando','Con el costo inicial arranco tu proyecto. La primera mensualidad se cobra hasta que tu sistema ya está operando con tu marca.'],['Me tienes a mí','Te atiendo yo, Andrés Montoya, de principio a fin: sin vendedores ni intermediarios.']];
+// Problemas de todos los días y lo que ya hace un sistema para cada uno (ver PLATFORMS en app.js)
+const SUENA = [
+  ['Contestas en la noche y ya se fue con otro', 'El asistente responde al momento, también notas de voz, y aparta la cita.'],
+  ['Le guardaste el lugar y nunca llegó', 'Recordatorios antes de la cita y anticipos con tarjeta.'],
+  ['Se te encimaron dos citas', 'En cuanto alguien toma una hora, nadie más puede apartarla.'],
+  ['Te piden precio y para cuando lo mandas ya no contestan', 'Tu cliente cotiza en tu página y se lleva su PDF en ese momento.'],
+  ['La aplicación de comida se queda con parte de tu venta', 'Tu propio menú, con pedidos directo a tu WhatsApp y sin comisión por pedido.'],
+  ['Todo el día te preguntan dónde va su carga', 'Un enlace donde tu cliente ve su embarque sin llamarte.']
+];
 const note='<strong>Todos incluyen</strong> servidor, base de datos, respaldos, dominio .com, capacitación y soporte de hasta 2 h/mes (horas adicionales a $500 + IVA). Precios en MXN + IVA, con factura. Plazo mínimo de 12 meses.';
 const base=`:root{color-scheme:light}*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased}h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}img{display:block;width:100%;height:auto}
@@ -33,6 +42,12 @@ const quoter = `<details class="cot" id="cotizador-holo"><summary>Llévate tu co
 <button type="button" id="holoWaBtn" class="btn p">Mandar por WhatsApp</button><button type="button" id="holoPdfBtn" class="btn s">Descargar propuesta en PDF</button><a id="holoMailBtn" href="mailto:andresmh99@gmail.com">Prefiero que me escriban por correo</a></div></div></details>`;
 
 const SCRIPTS = '<script src="app.js?v=13"></script>\n<script src="cotizador.js?v=1"></script>\n';
+
+// Lo que se ve en la pestaña y al compartir el enlace; el título es el mismo de la imagen og-*.jpg
+const META = {
+  calle: ({ min }) => ({ titulo: 'Mientras atiendes a un cliente, otro se te va', desc: `Un sistema con tu marca que recibe citas, pedidos y cotizaciones mientras tú trabajas. Ya lo usan Nail Room, Fénix, Britania e InLog. Desde $${min}/mes + IVA más costo inicial. Platiquemos 15 minutos, gratis.` }),
+  agenda: ({ agenda, bot }) => ({ titulo: 'Tú atiende. Las citas se apuntan solas', desc: `Una agenda con tu marca que ofrece solo tus horarios libres. Desde $${agenda}/mes + IVA más costo inicial; con asistente que contesta WhatsApp, $${bot}. Platiquemos 15 minutos, gratis.` })
+};
 
 export function generarPortadas({ ROOT, PLATFORMS, TIER_INFO, TIER_SHORT_NAMES }) {
   const groups = new Map();
@@ -59,15 +74,15 @@ export function generarPortadas({ ROOT, PLATFORMS, TIER_INFO, TIER_SHORT_NAMES }
     const L = { citas: `/sistemas-de-citas-y-agendas${q}`, com: `/sistemas-para-comercios-clubes-y-escuelas${q}`, emp: `/sistemas-para-empresas-y-logistica${q}`, cual: `/cual-me-conviene${q}`, priv: `/aviso-de-privacidad${q}` };
     const nav = '<nav aria-label="Menú principal"><a href="#sistemas-reales">Sistemas</a><a href="#precios">Precios</a><a href="#como-trabajamos">Cómo trabajo</a><a href="#preguntas">Preguntas</a></nav>';
     const foot = `<footer class="band"><div class="w foot"><p><strong>AM Kortex</strong>, sistemas web y automatización por Andrés Montoya Hernández<br>Morelia, Michoacán. Atención remota en todo México. Precios en MXN + IVA, con factura.</p><p><a href="${DEMO}">WhatsApp 443 143 3732</a><a href="mailto:andresmh99@gmail.com">andresmh99@gmail.com</a><a href="${L.citas}">Citas y agendas</a><a href="${L.com}">Comercios y clubes</a><a href="${L.emp}">Empresas y logística</a><a href="${L.priv}">Aviso de privacidad</a></p></div></footer>`;
-    const { fonts, css, body, scripts = '' } = render({ tiers, FAQ, DEMO, WANT, L, steps, guar, note, nav, foot, quoter, P: PLATFORMS, wa });
-    const desc = 'Citas, pedidos y cotizaciones que se atienden solos, con tu marca. Ya lo usan Nail Room, Fénix, Britania e InLog. Listo en 2 a 4 semanas, desde $790/mes + IVA más costo inicial. Demo gratis de 15 minutos.';
+    const { fonts, css, body, scripts = '' } = render({ tiers, FAQ, DEMO, WANT, L, steps, guar, note, nav, foot, quoter, SUENA, P: PLATFORMS, wa });
+    const { titulo, desc } = META[id]({ min: tiers[0].m, agenda: tiers[1].m, bot: tiers[2].m });
     fs.writeFileSync(path.join(ROOT, `${id}.html`), `<!DOCTYPE html>
 <!-- Generado por scripts/generar-paginas-giro.mjs (plantilla: scripts/portadas/${id}.mjs). No editar a mano. -->
 <html lang="es" data-portada="${id}">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AM Kortex | Que ningún cliente se te escape</title>
+<title>AM Kortex | ${titulo}</title>
 <meta name="description" content="${desc}" />
 <!-- Portada alterna para compartir por enlace: Google solo muestra la principal -->
 <meta name="robots" content="noindex, follow" />
@@ -76,9 +91,9 @@ export function generarPortadas({ ROOT, PLATFORMS, TIER_INFO, TIER_SHORT_NAMES }
 <meta property="og:locale" content="es_MX" />
 <meta property="og:site_name" content="AM Kortex" />
 <meta property="og:url" content="https://amkortex.com/${id}" />
-<meta property="og:title" content="Que ningún cliente se te escape | AM Kortex" />
+<meta property="og:title" content="${titulo} | AM Kortex" />
 <meta property="og:description" content="${desc}" />
-<meta property="og:image" content="https://amkortex.com/assets/og-${id}.jpg?v=2" />
+<meta property="og:image" content="https://amkortex.com/assets/og-${id}.jpg?v=3" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
