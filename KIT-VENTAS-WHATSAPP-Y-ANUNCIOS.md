@@ -55,7 +55,7 @@
 #### `/cierre` (Cuando preguntan "¿Cómo empezamos?" o "¿Qué incluye?")
 > Para arrancar es muy sencillo y 100% seguro para tu negocio:
 >
-> ✅ **1. Acuerdo por escrito:** Te envío tu propuesta formal en PDF con alcance, fecha de entrega (2 a 4 semanas) y costos fijos.
+> ✅ **1. Acuerdo por escrito:** Te envío tu propuesta formal en PDF con alcance, fecha de entrega (2 a 4 semanas; logística, de 3 a 5) y costos fijos.
 > ✅ **2. Plan Mensual Todo Incluido:**
 > • **Costo inicial:** cubre adaptar el sistema a tu negocio y a tu marca. Pagas la mitad al arrancar y la otra mitad cuando ya lo ves funcionando.
 > • **Mensualidad:** empieza hasta que ves tu sistema funcionando y cubre servidor, base de datos, dominio `.com`, respaldos y soporte con ajustes (de 30 minutos a 3 horas al mes, según tu plan); horas adicionales a $500 + IVA. Plazo mínimo de 6 meses.
