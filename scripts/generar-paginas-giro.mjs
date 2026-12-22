@@ -9,7 +9,7 @@
  * Vuelve a correrlo cada vez que cambien precios, textos o sistemas del catálogo.
  */
 import { generarPortadas } from './portadas/base.mjs';
-import { R3D, r3dMain, r3dTeaser } from './recorridos.mjs';
+import { R3D, TOUR, r3dMain, r3dTeaser, tourMain } from './recorridos.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -229,7 +229,7 @@ function page(g, list, all, idx) {
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css?v=12" />
   <link rel="stylesheet" href="estilos.css?v=1" />
-  <script src="estilo.js?v=2"></script>
+  <script src="estilo.js?v=3"></script>
   <script src="analytics.js?v=1" defer></script>
 </head>
 <body>
@@ -566,13 +566,20 @@ function toolsPage() {
     );
 }
 
-function r3dPage() {
-  return page(R3D, [], all, idx)
-    .replace(/  <main>[\s\S]*<\/main>/, () => r3dMain({ waLink, esc }))
+function r3dPage(cfg, main) {
+  return page(cfg, [], all, idx)
+    .replace(/  <main>[\s\S]*<\/main>/, () => main({ waLink, esc }))
     .replace(/<a href="#sistemas" class="b2b-nav-link">/, '<a href="./#sistemas-reales" class="b2b-nav-link">')
     .replace(/<a href="#precios" class="b2b-nav-link">/, '<a href="./#precios" class="b2b-nav-link">')
     .replace(/<a href="#preguntas" class="b2b-nav-link">/, '<a href="./#preguntas" class="b2b-nav-link">')
     .replace('<span>Agendar demo</span>', '<span>Cotizar mi plano</span>');
+}
+
+// El recorrido no se ofrece a Google: es una casa particular. Se llega por enlace.
+function tourPage() {
+  return r3dPage(TOUR, tourMain)
+    .replace('content="index, follow"', 'content="noindex"')
+    .replace(/assets\/og-image\.jpg\?v=\d+/g, 'assets/og-recorrido.jpg?v=1');
 }
 
 // ---------------------------------------------------------------- main
@@ -588,8 +595,9 @@ for (const g of GIROS) {
 fs.writeFileSync(path.join(ROOT, TOOLS.file), toolsPage());
 console.log(`✓ ${TOOLS.file}`);
 
-fs.writeFileSync(path.join(ROOT, R3D.file), r3dPage());
-console.log(`✓ ${R3D.file}`);
+fs.writeFileSync(path.join(ROOT, R3D.file), r3dPage(R3D, r3dMain));
+fs.writeFileSync(path.join(ROOT, TOUR.file), tourPage());
+console.log(`✓ ${R3D.file}\n✓ ${TOUR.file}`);
 
 // Aviso de renders en la portada principal
 {

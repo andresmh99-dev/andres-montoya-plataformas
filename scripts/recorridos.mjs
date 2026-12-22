@@ -1,5 +1,6 @@
 // Página de renders y recorridos 360°. La arma scripts/generar-paginas-giro.mjs con el mismo encabezado y pie.
-export const RECORRIDO = 'https://andresmh99-dev.github.io/FUTURACASA/#recorrido-360';
+// Copia propia del recorrido, sin dirección, coordenadas ni planos (visor: recorrido.js)
+export const RECORRIDO = '/recorrido-360';
 
 export const R3D = {
   group: 'ninguno',
@@ -49,7 +50,7 @@ export const r3dMain = ({ waLink, esc }) => `  <main>
         <h1 class="hero-h1">Recorre tu obra antes de construirla</h1>
         <p class="hero-lede">Un plano no todos lo saben leer. Lo convierto en imágenes 3D y en un recorrido 360° para que tú, tu cliente o tu familia vean cómo va a quedar, desde el celular.</p>
         <div class="hero-cta-group">
-          <a href="${RECORRIDO}" target="_blank" rel="noopener" class="btn btn-primary">Recorrer una casa en 360°</a>
+          <a href="${RECORRIDO}" class="btn btn-primary">Recorrer una casa en 360°</a>
           <a href="${esc(waLink(R3D.wa, 'página renders y recorridos · portada'))}" target="_blank" rel="noopener" class="btn btn-secondary">Cotizar mi plano</a>
         </div>
       </div>
@@ -125,8 +126,124 @@ export const r3dTeaser = () => `<section class="process-band r3-teaser" id="rend
         <p>También convierto planos en renders 3D y en recorridos 360°, para que veas tu casa, local o consultorio antes de empezar la obra.</p>
         <div class="hero-cta-group">
           <a href="/renders-y-recorridos-360" class="btn btn-primary">Ver renders y recorridos</a>
-          <a href="${RECORRIDO}" target="_blank" rel="noopener" class="btn btn-secondary">Recorrer una casa en 360°</a>
+          <a href="${RECORRIDO}" class="btn btn-secondary">Recorrer una casa en 360°</a>
         </div>
       </div>
     </div>
   </section>`;
+
+// ---------------------------------------------------------------- /recorrido-360
+export const TOUR = {
+  group: 'ninguno',
+  file: 'recorrido-360.html',
+  label: 'Recorrido 360° de una casa',
+  title: 'Recorre esta casa en 360° | AM Kortex',
+  description: 'Entra a una casa en Morelia desde tu celular: 23 vistas de la calle a la azotea, hechas a partir de un plano.',
+  h1: '',
+  lede: '',
+  wa: 'Hola Andrés, recorrí la casa en 360° de AM Kortex y quiero algo así para mi proyecto.'
+};
+
+export const tourMain = ({ waLink, esc }) => `  <main>
+    <style>
+      .t3-hero { padding: clamp(28px, 4vw, 48px) 0 clamp(18px, 2.5vw, 28px); }
+      .t3-hero .hero-lede { margin-bottom: 0; }
+      .t3-card { border: 1px solid var(--color-line); border-radius: 14px; overflow: hidden; background: var(--color-surface); }
+      .t3-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding: 12px 16px; }
+      .t3-group { display: flex; flex-wrap: wrap; gap: 8px; }
+      .t3-card .chip-btn { min-height: 44px; padding: 8px 14px; border: 1px solid var(--color-line); border-radius: 10px; background: transparent; color: var(--color-ink); font: 600 0.92rem/1.2 var(--font-sans); cursor: pointer; }
+      .t3-card .chip-btn:hover { border-color: var(--color-accent); }
+      .t3-card .chip-btn.is-active { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+      .t3-stops { display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 12px; scrollbar-width: thin; }
+      .t3-stops .chip-btn { flex: 0 0 auto; }
+      .t3-stage { position: relative; height: clamp(420px, 66vh, 720px); background: #14171c; overflow: hidden; cursor: grab; }
+      .t3-stage:active { cursor: grabbing; }
+      .t3-stage:focus-visible { outline: 3px solid var(--color-accent); outline-offset: -3px; }
+      .t3-stage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+      .t3-stage.sin-3d { background: #14171c url(assets/recorridos/recorrido.webp) center / cover; }
+      .t3-stage.sin-3d > * { display: none; }
+      .t3-card:fullscreen { display: flex; flex-direction: column; border: 0; border-radius: 0; }
+      .t3-card:fullscreen .t3-stage { flex: 1; height: auto; min-height: 0; }
+      .t3-card:fullscreen canvas { touch-action: none; }
+      .t3-floor { position: absolute; top: 12px; left: 12px; z-index: 4; padding: 6px 12px; border-radius: 8px; background: rgba(10, 14, 22, 0.82); color: #fff; font-weight: 700; font-size: 0.9rem; pointer-events: none; }
+      .t3-fade { position: absolute; inset: 0; z-index: 2; background: #14171c; opacity: 0; pointer-events: none; transition: opacity 0.24s ease; }
+      .t3-fade.is-fading { opacity: 0.65; }
+      .t3-pins { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+      .hotspot-pin { position: absolute; top: 0; left: 0; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 10px; background: rgba(10, 14, 22, 0.82); color: #fff; font: 600 0.92rem/1.2 var(--font-sans); white-space: nowrap; cursor: pointer; pointer-events: auto; transition: opacity 0.18s ease; }
+      .hotspot-pin:hover { background: #000; border-color: #fff; }
+      .hotspot-dot { width: 9px; height: 9px; border-radius: 50%; background: #ffd28a; }
+      /* El recuadro cubre x -5..15.6 m, y -6..21.2 m; la planta ocupa x -0.6..15.6, y -0.6..21.2 */
+      .t3-map { position: absolute; right: 12px; bottom: 12px; z-index: 4; width: 188px; aspect-ratio: 20.6 / 27.2; border-radius: 10px; background: rgba(250, 249, 246, 0.93); cursor: default; }
+      .t3-map.is-hidden { display: none; }
+      .t3-map img { position: absolute; left: 21.36%; top: 0; width: 78.64%; height: 80.15%; }
+      .map-dot { position: absolute; width: 24px; height: 24px; padding: 0; transform: translate(-50%, -50%); border: 0; background: none; cursor: pointer; }
+      .map-dot::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: #1f3b5c; border: 1.5px solid #fff; }
+      .map-dot:hover::before { inset: 5px; }
+      .map-dot.is-active { z-index: 2; }
+      .map-dot.is-active::before { inset: 4px; background: #b4532a; }
+      .t3-info { display: grid; gap: 2px; flex: 1 1 300px; }
+      .t3-info strong { font-size: 1.1rem; }
+      .t3-info span, .t3-status { color: var(--color-ink-muted); }
+      .t3-nav { display: flex; align-items: center; gap: 10px; }
+      .t3-ayuda { margin: 14px 0 clamp(48px, 7vw, 80px); max-width: 74ch; color: var(--color-ink-muted); }
+      /* Aquí taparía el mapa y la flecha; el botón de cotizar ya está arriba */
+      .wa-dock { display: none; }
+      @media (max-width: 560px) { .t3-bar, .t3-stops { padding-left: 12px; padding-right: 12px; } .t3-bar { gap: 8px; } .t3-group { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; } .t3-group .chip-btn { flex: 0 0 auto; } .t3-nav { width: 100%; justify-content: space-between; } .t3-map { width: 150px; } }
+      @media (prefers-reduced-motion: reduce) { .t3-fade, .hotspot-pin { transition: none; } }
+    </style>
+    <section class="t3-hero">
+      <div class="container">
+        <nav class="giro-crumbs" aria-label="Estás en">
+          <a href="./">Inicio</a><span aria-hidden="true">›</span><a href="/renders-y-recorridos-360">${esc(R3D.label)}</a><span aria-hidden="true">›</span><span>Recorrido</span>
+        </nav>
+        <h1 class="hero-h1">Recorre esta casa en 360°</h1>
+        <p class="hero-lede">Todo lo que ves salió de un plano. Arrastra para mirar alrededor y toca los puntos para cambiar de cuarto.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="t3-card" id="tour360-card">
+        <div class="t3-bar">
+          <div class="t3-group" id="tour360-levels" role="group" aria-label="Nivel de la casa"></div>
+          <div class="t3-group">
+            <button type="button" class="chip-btn" id="tour360-guided" aria-pressed="false">▶ Recorrido guiado</button>
+            <button type="button" class="chip-btn is-active" id="tour360-autopan" aria-pressed="true">Giro suave</button>
+            <button type="button" class="chip-btn is-active" id="tour360-map-toggle" aria-pressed="true">Mapa</button>
+            <button type="button" class="chip-btn" id="tour360-fullscreen">Pantalla completa</button>
+          </div>
+        </div>
+        <div class="t3-stops" id="tour360-stops" role="group" aria-label="Espacios de este nivel"></div>
+        <div class="t3-stage" id="tour360-canvas-wrap" tabindex="0" role="group" aria-label="Vista en 360°. Usa las flechas para mirar alrededor.">
+          <span class="t3-floor" id="tour360-floor">Calle</span>
+          <div class="t3-fade" id="tour360-fade"></div>
+          <div class="t3-pins" id="tour360-hotspots"></div>
+          <div class="t3-map" id="tour360-map">
+            <img id="tour360-map-plan" src="assets/recorrido-casa/planta-pa.webp" width="486" height="654" alt="Croquis del nivel actual" />
+            <div id="tour360-map-dots"></div>
+          </div>
+        </div>
+        <div class="t3-bar">
+          <div class="t3-info" aria-live="polite"><strong id="tour360-title">Esquina</strong><span id="tour360-desc">Cargando el recorrido…</span></div>
+          <div class="t3-nav">
+            <button type="button" class="chip-btn" id="tour360-prev" aria-label="Espacio anterior">←</button>
+            <span class="t3-status" id="tour360-status">Parada 1 de 23</span>
+            <button type="button" class="chip-btn" id="tour360-next" aria-label="Siguiente espacio">→</button>
+          </div>
+        </div>
+      </div>
+      <p class="t3-ayuda">Son imágenes 3D de una propuesta para una casa en Morelia, no fotos. El croquis es solo para ubicarte: no es un plano de obra.</p>
+      <noscript><p class="t3-ayuda">Para abrir el recorrido, activa JavaScript en tu navegador.</p></noscript>
+    </div>
+
+    <section class="giro-cta-band">
+      <div class="container">
+        <h2 class="section-h2">¿Quieres uno así de tu proyecto?</h2>
+        <p>Mándame tu plano por WhatsApp y te digo qué se puede hacer y cuánto costaría. Sin compromiso.</p>
+        <div class="hero-cta-group">
+          <a href="${esc(waLink(TOUR.wa, 'recorrido 360 · cierre'))}" target="_blank" rel="noopener" class="btn btn-primary">Mandar mi plano por WhatsApp</a>
+          <a href="/renders-y-recorridos-360" class="btn btn-secondary">Ver qué incluye</a>
+        </div>
+      </div>
+    </section>
+    <script type="module" src="recorrido.js?v=1"></script>
+  </main>`;
